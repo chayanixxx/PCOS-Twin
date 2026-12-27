@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Create Your Twin | PCOS TWIN{% endblock %}
+{% block body_class %}ruby-studio-page{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ruby-studio.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="studio">
+
+    <section class="studio-heading">
+        <div>
+            <span class="eyebrow">YOUR DIGITAL COMPANION</span>
+            <h1>Create your <span>Ruby.</span></h1>
+            <p>Make your twin feel like you. Choose a look that represents you.</p>
+        </div>
+        <span class="studio-status"><i></i> 3D STUDIO</span>
+    </section>
+
+    <form id="ruby-form" method="POST" action="{{ url_for('main.customize') }}">
+        <div class="studio-layout">
+
+            <!-- LEFT: CATEGORY NAVIGATION -->
+            <aside class="studio-sidebar">
+                <p class="panel-label">CUSTOMIZE</p>
+
+                <button type="button" class="category-btn active" data-category="face">
+                    <span>◉</span> Face
+                </button>
+                <button type="button" class="category-btn" data-category="hair">
+                    <span>〰</span> Hair
+                </button>
+                <button type="button" class="category-btn" data-category="outfit">
+                    <span>♧</span> Outfit
+                </button>
+                <button type="button" class="category-btn" data-category="accessories">
+                    <span>✧</span> Accessories
+                </button>
+                <button type="button" class="category-btn" data-category="background">
+                    <span>▧</span> Background
+                </button>
+                <button type="button" class="category-btn" data-category="pose">
+                    <span>♙</span> Pose
+                </button>
+
+                <div class="sidebar-note">
+                    <span>♡</span>
+                    <p>Your twin, your style, your journey.</p>
+                </div>
+            </aside>
+
+            <!-- CENTER: 3D AVATAR -->
+            <section class="avatar-stage" id="avatar-stage">
+                <div class="stage-top">
+                    <span>RUBY STUDIO</span>
+                    <span class="live-dot">● LIVE PREVIEW</span>
+                </div>
+
+                <div id="ruby-viewer">
+                    <div class="model-loading" id="model-loading">
+                        
+                        <p>Loading Ruby...</p>
+                    </div>
+                    
+                </div>
+
+                <div class="stage-caption">
+                    <span class="caption-heart">♡</span>
+                    <div>
+                        <strong>Your Health, Your Twin</strong>
+                        <small>Meet your digital companion</small>
+                    </div>
+                </div>
+
+                <div class="stage-decoration decoration-one">✦</div>
+                <div class="stage-decoration decoration-two">♡</div>
+            </section>
+
+            <!-- RIGHT: CUSTOMIZATION OPTIONS -->
+            <section class="options-panel">
+
+                <div class="options-heading">
+                    <div>
+                        <span class="eyebrow">PERSONALIZE</span>
+                        <h2>Your Style</h2>
+                    </div>
+                    <span class="edit-icon">✎</span>
+                </div>
+
+                <!-- FACE -->
+                <div class="option-group active" data-panel="face">
+                    <div class="option-title">
+                        <strong>Skin Tone</strong>
+                        <span>Choose your shade</span>
+                    </div>
+                    <div class="skin-swatches">
+                        <button type="button" class="skin-swatch selected" data-skin="#f6d0b5" style="--skin:#f6d0b5" aria-label="Light"></button>
+                        <button type="button" class="skin-swatch" data-skin="#e9b995" style="--skin:#e9b995" aria-label="Warm"></button>
+                        <button type="button" class="skin-swatch" data-skin="#d69b75" style="--skin:#d69b75" aria-label="Medium"></button>
+                        <button type="button" class="skin-swatch" data-skin="#b97855" style="--skin:#b97855" aria-label="Tan"></button>
+                        <button type="button" class="skin-swatch" data-skin="#925b43" style="--skin:#925b43" aria-label="Deep"></button>
+                        <button type="button" class="skin-swatch" data-skin="#633e32" style="--skin:#633e32" aria-label="Dark"></button>
+                    </div>
+
+                    <div class="option-title">
+                        <strong>Expression</strong>
+                        <span>How is Ruby feeling?</span>
+                    </div>
+                    <div class="choice-grid three">
+                        <button type="button" class="choice-chip selected" data-expression="happy">😊 Happy</button>
+                        <button type="button" class="choice-chip" data-expression="relaxed">😌 Calm</button>
+                        <button type="button" class="choice-chip" data-expression="confident">✨ Confident</button>
+                    </div>
+
+                    <div class="option-title">
+                        <strong>Makeup</strong>
+                        <span>Pick your look</span>
+                    </div>
+                    <div class="choice-grid three">
+                        <button type="button" class="choice-chip selected" data-makeup="natural">Natural</button>
+                        <button type="button" class="choice-chip" data-makeup="blush">Blush</button>
+                        <button type="button" class="choice-chip" data-makeup="glam">Glam</button>
+                    </div>
+                </div>
+
+                <!-- HAIR -->
+                <div class="option-group" data-panel="hair">
+                    <div class="option-title">
+                        <strong>Hairstyle</strong>
+                        <span>Choose your signature hair</span>
+                    </div>
+                    
+    
+                    <div class="option-title">
+                        <strong>Hair Color</strong>
+                        <span>Choose a color</span>
+                    </div>
+                    <div class="skin-swatches">
+                        <button type="button" class="skin-swatch selected" data-hair-color="#38251f" style="--skin:#38251f" aria-label="Dark brown"></button>
+                        <button type="button" class="skin-swatch" data-hair-color="#1d1717" style="--skin:#1d1717" aria-label="Black"></button>
+                        <button type="button" class="skin-swatch" data-hair-color="#70452f" style="--skin:#70452f" aria-label="Brown"></button>
+                        <button type="button" class="skin-swatch" data-hair-color="#a46c43" style="--skin:#a46c43" aria-label="Caramel"></button>
+                        <button type="button" class="skin-swatch" data-hair-color="#9b5368" style="--skin:#9b5368" aria-label="Rose"></button>
+                    </div>
+                </div>
+
+                <!-- OUTFIT -->
+                <div class="option-group" data-panel="outfit">
+                    <div class="option-title">
+                        <strong>Outfit</strong>
+                        <span>Choose Ruby's outfit</span>
+                    </div>
+                    <div class="choice-grid two">
+                        <button type="button" class="choice-chip selected" data-outfit="lavender">Lavender</button>
+                        <button type="button" class="choice-chip" data-outfit="pink">Soft Pink</button>
+                        <button type="button" class="choice-chip" data-outfit="blue">Sky Blue</button>
+                        <button type="button" class="choice-chip" data-outfit="mint">Mint</button>
+                        <button type="button" class="choice-chip" data-outfit="burgundy">Burgundy</button>
+                        <button type="button" class="choice-chip" data-outfit="cream">Cream</button>
+                    </div>
+                </div>
+
+                <!-- ACCESSORIES -->
+                <div class="option-group" data-panel="accessories">
+                    <div class="option-title">
+                        <strong>Earrings</strong>
+                        <span>A little extra sparkle</span>
+                    </div>
+                    <div class="choice-grid three">
+                        <button type="button" class="choice-chip selected" data-earrings="pearl">Pearl</button>
+                        <button type="button" class="choice-chip" data-earrings="hoop">Hoop</button>
+                        <button type="button" class="choice-chip" data-earrings="none">None</button>
+                    </div>
+                </div>
+
+                <!-- BACKGROUND -->
+                <div class="option-group" data-panel="background">
+                    <div class="option-title">
+                        <strong>Studio Background</strong>
+                        <span>Set your mood</span>
+                    </div>
+                    <div class="choice-grid two">
+                        <button type="button" class="choice-chip selected" data-background="pink">Blush</button>
+                        <button type="button" class="choice-chip" data-background="cream">Cream</button>
+                        <button type="button" class="choice-chip" data-background="lavender">Lavender</button>
+                        <button type="button" class="choice-chip" data-background="dark">Midnight</button>
+                    </div>
+                </div>
+
+                <!-- POSE -->
+                <div class="option-group" data-panel="pose">
+                    <div class="option-title">
+                        <strong>Pose</strong>
+                        <span>Choose a preview pose</span>
+                    </div>
+                    <div class="choice-grid two">
+                        <button type="button" class="choice-chip selected" data-pose="normal">Standing</button>
+                        <button type="button" class="choice-chip" data-pose="left">Turn Left</button>
+                        <button type="button" class="choice-chip" data-pose="right">Turn Right</button>
+                    </div>
+                </div>
+
+                <div class="preview-card">
+                    <div class="preview-avatar">♡</div>
+                    <div>
+                        <strong>Your PCOS Twin</strong>
+                        <p>A healthier me, with you.</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="use-twin-btn">
+                    Use This Twin <span>→</span>
+                </button>
+
+            </section>
+        </div>
+
+        <!-- Values submitted to Flask and persisted per account -->
+        <input type="hidden" name="hair" id="hair-value" value="{{ ruby.get('hair', 'long') }}">
+        <input type="hidden" name="outfit" id="outfit-value" value="{{ ruby.get('outfit', 'lavender') }}">
+        <input type="hidden" name="makeup" id="makeup-value" value="{{ ruby.get('makeup', 'natural') }}">
+        <input type="hidden" name="earrings" id="earrings-value" value="{{ ruby.get('earrings', 'pearl') }}">
+        <input type="hidden" name="expression" id="expression-value" value="{{ ruby.get('expression', 'happy') }}">
+        <input type="hidden" name="skin" id="skin-tone-value" value="{{ ruby.get('skin', '#f6d0b5') }}">
+        <input type="hidden" name="hairColor" id="hair-color-value" value="{{ ruby.get('hairColor', '#38251f') }}">
+        <input type="hidden" name="background" id="background-value" value="{{ ruby.get('background', 'pink') }}">
+        <input type="hidden" name="pose" id="pose-value" value="{{ ruby.get('pose', 'normal') }}">
+    </form>
+</main>
+
+<script type="module" src="{{ url_for('static', filename='js/ruby-studio.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,401 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard · PCOS-Twin{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+
+<div class="dash-background">
+
+    <div class="dash-petal petal-a">❀</div>
+    <div class="dash-petal petal-b">✿</div>
+    <div class="dash-petal petal-c">♡</div>
+    <div class="dash-petal petal-d">✧</div>
+
+    <div class="dash-shell">
+
+        <!-- WELCOME -->
+        <section class="dash-welcome">
+            <div>
+                <span class="dash-eyebrow">YOUR PERSONAL HEALTH SPACE</span>
+                <h1>Welcome back, <span>Beautiful.</span> ✿</h1>
+                <p>
+                    Every small step counts. Let's explore your health journey.
+                </p>
+            </div>
+
+            <div class="dash-date" id="dash-date">
+                Your health journey
+            </div>
+        </section>
+
+        <!-- RUBY HERO -->
+        <section class="dash-ruby-hero">
+
+            <div class="dash-ruby-copy">
+                <span class="dash-tag">YOUR DIGITAL COMPANION</span>
+
+                <h2>Hi there! I'm <span>Ruby.</span> ♡</h2>
+
+                <p>
+                    I'm here to make your health journey a little more
+                    personal. Let's understand your health, one step at a time.
+                </p>
+
+                <div class="dash-ruby-actions">
+                    <a href="{{ url_for('main.prediction') }}"
+                       class="dash-primary-btn">
+                        Start Assessment →
+                    </a>
+
+                    <a href="{{ url_for('main.customize') }}"
+                       class="dash-outline-btn">
+                        Customize Ruby ✧
+                    </a>
+                </div>
+            </div>
+
+            <div class="dash-ruby-art">
+                <div class="dash-ruby-glow"></div>
+
+                {% set avatar_class = "avatar-dashboard" %}
+                {% include "partials/ruby_avatar.html" %}
+
+                <span class="dash-ruby-sparkle">✧</span>
+                <span class="dash-ruby-heart">♡</span>
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="dash-stats">
+
+            <article class="dash-stat-card">
+                <div class="stat-icon">♡</div>
+                <span class="stat-label">LATEST RISK ESTIMATE</span>
+
+                {% if prediction %}
+                    <strong class="stat-value">
+                        {{ prediction.risk_probability }}%
+                    </strong>
+                    <small>{{ prediction.risk_category }}</small>
+                {% else %}
+                    <strong class="stat-value">—</strong>
+                    <small>No assessment yet</small>
+                {% endif %}
+            </article>
+
+            <article class="dash-stat-card">
+                <div class="stat-icon">▤</div>
+                <span class="stat-label">TOTAL ASSESSMENTS</span>
+                <strong class="stat-value">
+                    {{ history|length }}
+                </strong>
+                <small>Saved in this session</small>
+            </article>
+
+            <article class="dash-stat-card">
+                <div class="stat-icon">✿</div>
+                <span class="stat-label">WELLNESS TRACKER</span>
+                <strong class="stat-value">♡</strong>
+                <small>
+                    <a href="{{ url_for('main.tracker_page') }}">
+                        Log today's check-in →
+                    </a>
+                </small>
+            </article>
+
+            <article class="dash-stat-card">
+                <div class="stat-icon">✧</div>
+                <span class="stat-label">DIGITAL TWIN</span>
+                <strong class="stat-value">Ruby</strong>
+                <small>
+                    <a href="{{ url_for('main.customize') }}">
+                        Personalize your twin →
+                    </a>
+                </small>
+            </article>
+
+        </section>
+
+        <!-- MAIN CONTENT GRID -->
+        <section class="dash-content-grid">
+
+            <!-- LATEST PREDICTION -->
+            <article class="dash-card prediction-card">
+
+                <div class="dash-card-heading">
+                    <div>
+                        <span class="dash-eyebrow">YOUR HEALTH INSIGHT</span>
+                        <h2>Latest Prediction</h2>
+                    </div>
+                    <span class="card-flower">♡</span>
+                </div>
+
+                {% if prediction %}
+
+                    <div class="prediction-result">
+                        <div class="risk-circle"
+                             style="--risk: {{ prediction.risk_probability }}%;">
+                            <div class="risk-circle-inner">
+                                <strong>{{ prediction.risk_probability }}%</strong>
+                                <small>Model estimate</small>
+                            </div>
+                        </div>
+
+                        <div class="prediction-description">
+                            <span class="prediction-status">
+                                {{ prediction.risk_category }}
+                            </span>
+
+                            <p>
+                                This is the latest output from your
+                                PCOS-Twin Random Forest model.
+                            </p>
+
+                            <small>
+                                {{ prediction.timestamp }}
+                            </small>
+                        </div>
+                    </div>
+
+                    <a href="{{ url_for('main.explain') }}"
+                       class="dash-text-link">
+                        Understand your results →
+                    </a>
+
+                {% else %}
+
+                    <div class="empty-state">
+                        <span>❀</span>
+                        <h3>Your first insight awaits!</h3>
+                        <p>
+                            Complete your health assessment to see
+                            your model-estimated result here.
+                        </p>
+                        <a href="{{ url_for('main.prediction') }}"
+                           class="dash-primary-btn">
+                            Begin Assessment →
+                        </a>
+                    </div>
+
+                {% endif %}
+
+            </article>
+
+            <!-- QUICK ACTIONS (NO DUPLICATES) -->
+            <article class="dash-card quick-card">
+
+                <div class="dash-card-heading">
+                    <div>
+                        <span class="dash-eyebrow">CORE ACTIONS</span>
+                        <h2>Quick Actions</h2>
+                    </div>
+                    <span class="card-flower">✧</span>
+                </div>
+
+                <a href="{{ url_for('main.prediction') }}"
+                   class="quick-action">
+                    <span class="quick-icon">♡</span>
+                    <span>
+                        <strong>Health Assessment</strong>
+                        <small>Run a new PCOS risk estimate</small>
+                    </span>
+                    <b>→</b>
+                </a>
+
+                <a href="{{ url_for('main.twin_lab') }}"
+                   class="quick-action">
+                    <span class="quick-icon">⌁</span>
+                    <span>
+                        <strong>Twin Lab</strong>
+                        <small>Simulate what-if lifestyle changes</small>
+                    </span>
+                    <b>→</b>
+                </a>
+
+                <a href="{{ url_for('main.report') }}"
+                   class="quick-action">
+                    <span class="quick-icon">⇩</span>
+                    <span>
+                        <strong>Health Report</strong>
+                        <small>Download or print your PDF summary</small>
+                    </span>
+                    <b>→</b>
+                </a>
+
+                <a href="{{ url_for('main.settings') }}"
+                   class="quick-action">
+                    <span class="quick-icon">⚙</span>
+                    <span>
+                        <strong>Profile & Settings</strong>
+                        <small>Manage your account and preferences</small>
+                    </span>
+                    <b>→</b>
+                </a>
+
+            </article>
+
+        </section>
+
+        <!-- HISTORY -->
+        <section class="dash-card dash-history">
+
+            <div class="dash-card-heading">
+                <div>
+                    <span class="dash-eyebrow">YOUR PREVIOUS ACTIVITY</span>
+                    <h2>Recent Predictions</h2>
+                </div>
+
+                <a href="{{ url_for('main.history') }}"
+                   class="dash-text-link">
+                    View all →
+                </a>
+            </div>
+
+            {% if history %}
+
+                <div class="history-table-wrap">
+                    <table class="dash-history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Estimated Risk</th>
+                                <th>Model Category</th>
+                                <th>Result Class</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in history[:5] %}
+                            <tr>
+                                <td>{{ item.timestamp }}</td>
+                                <td>{{ item.risk_probability }}%</td>
+                                <td>{{ item.risk_category }}</td>
+                                <td>
+                                    {% if item.prediction == 1 %}
+                                        Positive class
+                                    {% else %}
+                                        Negative class
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+
+                <div class="history-empty">
+                    <span>♡</span>
+                    <p>Your previous assessments will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- EXPLORE TOOLS (ONLY UNIQUE MODULES, NO REPEATS) -->
+        <section class="tools-bento-wrap" aria-label="PCOS-Twin modules">
+            <div class="tools-bento-head">
+                <div>
+                    <span class="tools-kicker">YOUR SPACE</span>
+                    <h2>Explore your <span>PCOS-Twin</span> tools</h2>
+                </div>
+                <span class="tools-count">04 Modules</span>
+            </div>
+
+            <div class="tools-bento-grid">
+
+                <a class="tool-tile tile-featured" href="{{ url_for('main.tracker_page') }}">
+                    <div class="tile-top">
+                        <span class="tile-icon">♡</span>
+                        <span class="tile-badge">Daily</span>
+                    </div>
+                    <div class="tile-body">
+                        <h3>Health Tracker</h3>
+                        <p>Log symptoms, mood, sleep and daily wellness check-ins.</p>
+                    </div>
+                    <span class="tile-arrow">Open Tracker →</span>
+                </a>
+
+                <a class="tool-tile tile-rose" href="{{ url_for('main.insights') }}">
+                    <div class="tile-top">
+                        <span class="tile-icon">⌁</span>
+                        <span class="tile-num">02</span>
+                    </div>
+                    <div class="tile-body">
+                        <h3>Insights & History</h3>
+                        <p>Review saved predictions, trends and wellness logs.</p>
+                    </div>
+                    <span class="tile-arrow">→</span>
+                </a>
+
+                <a class="tool-tile" href="{{ url_for('main.learning') }}">
+                    <div class="tile-top">
+                        <span class="tile-icon">▤</span>
+                        <span class="tile-num">03</span>
+                    </div>
+                    <div class="tile-body">
+                        <h3>Learning Hub</h3>
+                        <p>Explore structured, general PCOS education & guides.</p>
+                    </div>
+                    <span class="tile-arrow">→</span>
+                </a>
+
+                <a class="tool-tile tile-wide" href="{{ url_for('main.reminders') }}">
+                    <div class="tile-top">
+                        <span class="tile-icon">◷</span>
+                        <span class="tile-badge">Schedule</span>
+                    </div>
+                    <div class="tile-body">
+                        <h3>Reminders & Calendar</h3>
+                        <p>Organize your personal health reminders and upcoming check-ins cleanly.</p>
+                    </div>
+                    <span class="tile-arrow">Open Calendar →</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- BOTTOM BANNER -->
+        <section class="dash-bottom-banner">
+            <div>
+                <span>ONE DAY AT A TIME ♡</span>
+                <h2>Your health journey deserves kindness.</h2>
+                <p>
+                    Explore, learn and take small steps towards
+                    understanding your health.
+                </p>
+            </div>
+
+            <a href="{{ url_for('main.profile') }}">
+                Visit My Profile →
+            </a>
+
+            <span class="banner-flower">❀</span>
+        </section>
+
+        <footer class="dash-footer">
+            Made with <span>♥</span> for your journey · PCOS-Twin
+            <p>
+                Educational model estimates only. Not a medical diagnosis.
+            </p>
+        </footer>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

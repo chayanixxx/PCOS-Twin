@@ -1,0 +1,945 @@
+{% extends "base.html" %}
+
+{% block title %}Meet Ruby · PCOS-Twin{% endblock %}
+
+{% block body_class %}meet-ruby-page{% endblock %}
+{% block site_header %}{% endblock %}
+{% block ambient %}{% endblock %}
+{% block main_class %}meet-ruby-main{% endblock %}
+{% block shell_class %}meet-ruby-shell{% endblock %}
+
+{% block content %}
+
+<section class="story-page">
+
+    <!-- DECORATIONS -->
+    <div class="story-decoration flower-one">✿</div>
+    <div class="story-decoration flower-two">✿</div>
+    <div class="story-decoration sparkle-one">✧</div>
+    <div class="story-decoration sparkle-two">✦</div>
+
+    <!-- HEADER -->
+    <header class="story-header">
+        <a href="{{ url_for('main.index') }}" class="story-brand">
+            <span class="brand-symbol">♡</span>
+            <span class="brand-text">
+                <strong>PCOS-Twin</strong>
+                <small>Your Personal PCOS Companion</small>
+            </span>
+        </a>
+
+        <a href="{{ url_for('main.customize') }}" class="skip-intro">
+            Skip Intro <span>→</span>
+        </a>
+    </header>
+
+    <!-- MAIN HERO -->
+    <div class="story-layout">
+
+        <!-- LEFT CONTENT -->
+        <div class="story-copy">
+
+            <div class="story-eyebrow">
+                <span class="eyebrow-line"></span>
+                STEP 01 · MEET YOUR DIGITAL TWIN
+                <span class="eyebrow-star">✦</span>
+            </div>
+
+            <h1>
+                Meet <span class="ruby-word">Ruby</span>
+                <span class="title-heart">♡</span>
+            </h1>
+
+            <h2>Your AI-powered PCOS Companion.</h2>
+
+            <p class="story-description">
+                What if understanding your health felt a little more personal?
+
+                Meet <strong>Ruby</strong> — your digital twin, designed
+                to help you explore your health information, understand
+                PCOS risk predictions, and discover how different lifestyle
+                factors may influence your results.
+
+                Your data. Your insights. Your journey.
+            </p>
+
+            <!-- FEATURES -->
+            <div class="story-features">
+
+                <div class="story-feature">
+                    <span class="feature-icon">▥</span>
+                    <strong>PCOS Risk</strong>
+                    <small>Model-based prediction</small>
+                </div>
+
+                <div class="story-feature">
+                    <span class="feature-icon">⌁</span>
+                    <strong>Explainable AI</strong>
+                    <small>Understand key factors</small>
+                </div>
+
+                <div class="story-feature">
+                    <span class="feature-icon">✿</span>
+                    <strong>Twin Simulation</strong>
+                    <small>Explore what-if scenarios</small>
+                </div>
+
+                <div class="story-feature">
+                    <span class="feature-icon">♡</span>
+                    <strong>Health Tracking</strong>
+                    <small>Follow your progress</small>
+                </div>
+
+            </div>
+
+            <!-- CUSTOMIZE BUTTON -->
+            <a href="{{ url_for('main.customize') }}" class="hero-button">
+                <span class="button-sparkle">✧</span>
+                <span>Customize Ruby</span>
+                <span class="button-arrow">→</span>
+            </a>
+
+            <p class="story-disclaimer">
+                <span>ⓘ</span>
+                PCOS-Twin is an educational research prototype.
+                Its predictions are estimates, not medical diagnoses.
+            </p>
+
+        </div>
+
+        <!-- RIGHT SIDE: RUBY -->
+        <div class="story-visual">
+
+            <div class="visual-glow"></div>
+            <div class="visual-orbit orbit-one"></div>
+            <div class="visual-orbit orbit-two"></div>
+
+            <!-- SPEECH BUBBLE -->
+            <div class="ruby-message">
+                <span class="message-heart">♡</span>
+                <strong>Hi, I'm Ruby!</strong>
+                <p>
+                    Your digital twin for a more informed
+                    health journey.
+                </p>
+            </div>
+
+            <!-- EXISTING RUBY AVATAR -->
+            {% set ruby = {
+                "hair": "long",
+                "outfit": "lavender",
+                "makeup": "natural",
+                "earrings": "pearl",
+                "expression": "happy"
+            } %}
+
+            {% set avatar_class = "avatar-story" %}
+
+            {% include "partials/ruby_avatar.html" %}
+
+            <!-- FLOATING DECORATIONS -->
+            <div class="floating-heart heart-one">♡</div>
+            <div class="floating-heart heart-two">✧</div>
+            <div class="floating-heart heart-three">✿</div>
+
+            <div class="visual-caption">
+                <span class="caption-dot"></span>
+                YOUR DIGITAL COMPANION
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="story-footer">
+        <span>PCOS-Twin ©</span>
+        <span>Understand yourself. Explore your twin. ♡</span>
+    </footer>
+
+</section>
+
+
+<style>
+
+/* ==========================================
+   MEET RUBY — FULL SCREEN DESIGN
+========================================== */
+
+.story-page {
+    --wine: #861b3c;
+    --wine-dark: #541329;
+    --rose: #c65b79;
+    --pink: #f9e5eb;
+    --ink: #291d24;
+    --muted: #806b73;
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+    padding: 24px clamp(22px, 5vw, 85px) 18px;
+
+    overflow: hidden;
+
+    color: var(--ink);
+
+    background:
+        radial-gradient(
+            ellipse at 78% 48%,
+            #f5d7e2 0%,
+            transparent 39%
+        ),
+        radial-gradient(
+            ellipse at 9% 10%,
+            #f1d9e9 0%,
+            transparent 32%
+        ),
+        linear-gradient(
+            120deg,
+            #fff9fa,
+            #fff5f7 55%,
+            #fceaf0
+        );
+
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+.story-page *,
+.story-page *::before,
+.story-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* DECORATIONS */
+
+.story-decoration {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    color: #d989a3;
+    opacity: .17;
+}
+
+.flower-one {
+    top: 24%;
+    left: -30px;
+    font-size: 130px;
+    transform: rotate(-25deg);
+}
+
+.flower-two {
+    right: -25px;
+    bottom: 8%;
+    font-size: 170px;
+    transform: rotate(20deg);
+}
+
+.sparkle-one {
+    top: 23%;
+    left: 46%;
+    font-size: 42px;
+}
+
+.sparkle-two {
+    right: 10%;
+    top: 14%;
+    font-size: 35px;
+}
+
+
+/* HEADER */
+
+.story-header {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.story-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.brand-symbol {
+    width: 49px;
+    height: 49px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: #f7dce5;
+    color: var(--wine);
+    font-size: 32px;
+}
+
+.brand-text strong {
+    display: block;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand-text small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.skip-intro {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 23px;
+
+    border: 1px solid #d8a0b0;
+    border-radius: 40px;
+    background: rgba(255,255,255,.6);
+
+    color: var(--wine-dark);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 650;
+
+    transition: .25s ease;
+}
+
+.skip-intro:hover {
+    background: var(--wine);
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+/* MAIN LAYOUT */
+
+.story-layout {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: none;
+
+    min-height: calc(100vh - 125px);
+    min-height: calc(100dvh - 125px);
+
+    margin: 0;
+    padding: 0;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+
+    align-items: center;
+    gap: clamp(25px, 4vw, 75px);
+}
+
+
+/* LEFT CONTENT */
+
+.story-copy {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 25px 0;
+}
+
+.story-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 22px;
+
+    color: var(--wine);
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.eyebrow-line {
+    width: 32px;
+    height: 2px;
+    background: var(--rose);
+}
+
+.eyebrow-star {
+    font-size: 21px;
+}
+
+.story-copy h1 {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(68px, 7.5vw, 115px);
+    font-weight: 700;
+    line-height: .98;
+    letter-spacing: -4px;
+}
+
+.ruby-word {
+    color: #981e45;
+    font-style: italic;
+}
+
+.title-heart {
+    display: inline-block;
+    color: var(--rose);
+    font-family: sans-serif;
+    font-size: .52em;
+    vertical-align: top;
+    margin-top: 13px;
+}
+
+.story-copy h2 {
+    margin: 24px 0 18px;
+    font-size: clamp(20px, 2.1vw, 28px);
+    font-weight: 550;
+    letter-spacing: -.6px;
+}
+
+.story-description {
+    max-width: 750px;
+    margin: 0;
+    color: #69535c;
+    font-size: clamp(15px, 1.2vw, 18px);
+    line-height: 1.85;
+}
+
+.story-description strong {
+    color: var(--wine);
+}
+
+
+/* FEATURE CARDS */
+
+.story-features {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.story-feature {
+    min-height: 125px;
+    padding: 17px 9px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    gap: 9px;
+
+    border: 1px solid rgba(219,161,179,.38);
+    border-radius: 21px;
+    background: rgba(255,255,255,.62);
+
+    box-shadow: 0 8px 23px rgba(112,37,64,.07);
+    transition: .25s ease;
+}
+
+.story-feature:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(112,37,64,.13);
+}
+
+.feature-icon {
+    color: var(--wine);
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.story-feature strong {
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.story-feature small {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+
+/* CUSTOMIZE BUTTON */
+
+.story-page .hero-button {
+    width: fit-content;
+    min-width: 330px;
+
+    margin-top: 31px;
+    padding: 19px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 50px;
+
+    background: linear-gradient(120deg, #a62d53, #68152f);
+    box-shadow: 0 12px 27px rgba(117,24,54,.24);
+
+    color: white !important;
+    text-decoration: none !important;
+
+    font-size: 19px;
+    font-weight: 750;
+
+    transition: .3s ease;
+}
+
+.story-page .hero-button:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(120deg, #b53b63, #771a39);
+    box-shadow: 0 18px 34px rgba(117,24,54,.3);
+}
+
+.button-sparkle {
+    font-size: 24px;
+}
+
+.button-arrow {
+    margin-left: auto;
+    font-size: 25px;
+    transition: transform .25s ease;
+}
+
+.story-page .hero-button:hover .button-arrow {
+    transform: translateX(6px);
+}
+
+
+/* DISCLAIMER */
+
+.story-disclaimer {
+    max-width: 530px;
+    margin-top: 18px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    color: #927c84;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.story-disclaimer span {
+    color: var(--rose);
+}
+
+
+/* RIGHT SIDE — RUBY */
+
+.story-visual {
+    position: relative;
+    width: 100%;
+
+    height: calc(100vh - 125px);
+    height: calc(100dvh - 125px);
+    min-height: 550px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.visual-glow {
+    position: absolute;
+    z-index: -1;
+
+    width: min(95%, 750px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #f2c5d6 0%,
+        #f8dce6 49%,
+        transparent 72%
+    );
+}
+
+.visual-orbit {
+    position: absolute;
+    border: 1px solid rgba(192,94,127,.15);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit-one {
+    width: 90%;
+    aspect-ratio: 1;
+}
+
+.orbit-two {
+    width: 76%;
+    aspect-ratio: 1;
+}
+
+
+/* RUBY AVATAR */
+
+.story-visual .avatar-story {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    min-height: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.story-visual .avatar-story canvas,
+.story-visual .avatar-story model-viewer {
+    max-width: 100%;
+}
+
+
+/* SPEECH BUBBLE */
+
+.ruby-message {
+    position: absolute;
+    z-index: 4;
+
+    top: 7%;
+    left: 0;
+
+    width: 220px;
+    padding: 20px 21px;
+
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 28px 28px 28px 7px;
+
+    background: rgba(255,255,255,.87);
+    box-shadow: 0 12px 30px rgba(112,37,64,.11);
+
+    transform: rotate(-4deg);
+}
+
+.ruby-message strong {
+    color: var(--wine);
+    font-family: Georgia, serif;
+    font-size: 20px;
+}
+
+.ruby-message p {
+    margin: 8px 0 0;
+    color: #624b55;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.message-heart {
+    float: right;
+    color: var(--rose);
+    font-size: 24px;
+}
+
+
+/* FLOATING ELEMENTS */
+
+.floating-heart {
+    position: absolute;
+    z-index: 4;
+    color: #a92e54;
+    font-size: 37px;
+    animation: ruby-float 4s ease-in-out infinite;
+}
+
+.heart-one {
+    top: 35%;
+    right: 2%;
+}
+
+.heart-two {
+    top: 15%;
+    right: 13%;
+    animation-delay: .8s;
+}
+
+.heart-three {
+    bottom: 20%;
+    left: 8%;
+    animation-delay: 1.5s;
+}
+
+@keyframes ruby-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* CAPTION */
+
+.visual-caption {
+    position: absolute;
+    z-index: 4;
+    bottom: 5%;
+
+    padding: 12px 19px;
+
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 40px;
+    background: rgba(255,255,255,.75);
+
+    color: var(--wine);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.caption-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #bd5473;
+}
+
+
+/* FOOTER */
+
+.story-footer {
+    position: relative;
+    z-index: 3;
+
+    width: 100%;
+    margin: 0;
+    padding-top: 8px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    color: #a18a93;
+    font-size: 11px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    .story-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+        gap: 25px;
+    }
+
+    .story-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .story-feature {
+        min-height: 105px;
+    }
+
+    .story-copy h1 {
+        font-size: clamp(60px, 7vw, 85px);
+    }
+
+    .story-visual {
+        min-height: 500px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 720px) {
+
+    .story-page {
+        padding: 18px 20px 25px;
+        overflow: visible;
+    }
+
+    .story-brand strong {
+        font-size: 19px;
+    }
+
+    .story-brand small {
+        font-size: 10px;
+    }
+
+    .skip-intro {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    .story-layout {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 30px;
+    }
+
+    .story-copy {
+        width: 100%;
+        padding: 20px 0;
+    }
+
+    .story-copy h1 {
+        font-size: clamp(58px, 14vw, 80px);
+        letter-spacing: -3px;
+    }
+
+    .story-copy h2 {
+        font-size: 21px;
+    }
+
+    .story-description {
+        font-size: 15px;
+    }
+
+    .story-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .story-page .hero-button {
+        width: 100%;
+        min-width: 0;
+        font-size: 17px;
+    }
+
+    .story-visual {
+        width: 100%;
+        height: 430px;
+        min-height: 430px;
+    }
+
+    .story-visual .avatar-story {
+        width: 100%;
+        height: 100%;
+    }
+
+    .ruby-message {
+        top: 0;
+        left: 0;
+        width: 175px;
+        padding: 14px;
+    }
+
+    .ruby-message strong {
+        font-size: 16px;
+    }
+
+    .ruby-message p {
+        font-size: 11px;
+    }
+
+    .visual-caption {
+        bottom: 0;
+    }
+
+    .story-footer {
+        padding-top: 20px;
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .story-page *,
+    .story-page *::before,
+    .story-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* ==========================================
+   BASE TEMPLATE LAYOUT OVERRIDES
+========================================== */
+
+html,
+body.meet-ruby-page {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body.meet-ruby-page {
+    overflow-x: hidden;
+}
+
+body.meet-ruby-page .site-header {
+    display: none !important;
+}
+
+body.meet-ruby-page .site-main,
+body.meet-ruby-page .meet-ruby-main {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0 !important;
+}
+
+body.meet-ruby-page .page-shell,
+body.meet-ruby-page .meet-ruby-shell {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.meet-ruby-page .ambient {
+    display: none;
+}
+
+body.meet-ruby-page .story-layout {
+    width: 100%;
+    max-width: none;
+}
+
+body.meet-ruby-page .story-page h1,
+body.meet-ruby-page .story-page h2,
+body.meet-ruby-page .story-page p {
+    max-width: 100%;
+}
+
+</style>
+
+{% endblock %}

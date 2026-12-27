@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Privacy & Data Controls | PCOS TWIN{% endblock %}
+{% block content %}
+<section class="module-wrap">
+ <div class="module-hero"><div><div class="module-kicker">Your data belongs to you</div><h1>Privacy & Data Controls</h1><p>Manage optional preferences and download a copy of the information stored in your PCOS-Twin account.</p></div><span style="font-size:3rem">♧</span></div>
+ <div class="module-grid">
+  <article class="module-card">
+   <h2>Privacy preferences</h2>
+   <form method="POST" class="module-form">
+    <label style="display:flex;align-items:center;gap:10px;grid-column:1/-1"><input style="width:auto" type="checkbox" name="analytics_consent" {% if preferences.analytics_consent %}checked{% endif %}> Allow optional product analytics</label>
+    <label style="display:flex;align-items:center;gap:10px;grid-column:1/-1"><input style="width:auto" type="checkbox" name="reminder_notifications" {% if preferences.reminder_notifications %}checked{% endif %}> Enable reminder notification preference</label>
+    <div style="grid-column:1/-1"><button class="module-btn">Save preferences</button></div>
+   </form>
+  </article>
+  <article class="module-card">
+   <h2>Download your data</h2><p>Export a JSON copy of your account profile, predictions, wellness logs, cycle records and reminders.</p>
+   <a class="module-btn" href="{{ url_for('main.privacy_export') }}">Download my data</a>
+  </article>
+  <article class="module-card full">
+   <h2>How privacy works</h2>
+   <ul><li>Private pages and APIs require an authenticated session.</li><li>Health records are queried using your signed-in account ID.</li><li>Do not share your login email or verification codes.</li><li>Use sign out on shared computers.</li></ul>
+   <p class="muted">This page manages application preferences and data export. It does not constitute a legal privacy policy or independently guarantee regulatory compliance. A production launch needs a reviewed privacy notice, retention policy, secure hosting and tested deletion process.</p>
+  </article>
+ </div>
+</section>
+{% endblock %}

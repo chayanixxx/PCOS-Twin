@@ -1,0 +1,539 @@
+{% extends "base.html" %}
+
+{% block title %}Health Report | PCOS-Twin{% endblock %}
+
+{% block head %}
+<style>
+    .report-shell {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 16px 0 60px;
+    }
+
+    .report-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+    }
+
+    .report-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .report-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border: 0;
+        border-radius: 14px;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform .18s ease, background .18s ease;
+    }
+
+    .report-btn-primary {
+        color: #fff;
+        background: #8B0025;
+        box-shadow: 0 10px 24px rgba(139, 0, 37, .18);
+    }
+
+    .report-btn-primary:hover {
+        background: #650019;
+        transform: translateY(-2px);
+    }
+
+    .report-btn-secondary {
+        color: #8B0025;
+        background: #fff;
+        border: 1px solid rgba(139, 0, 37, .18);
+    }
+
+    .report-sheet {
+        background: #fff;
+        border: 1px solid rgba(139, 0, 37, .12);
+        border-radius: 28px;
+        padding: 44px;
+        box-shadow: 0 24px 60px rgba(94, 72, 111, .08);
+    }
+
+    .report-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        padding-bottom: 24px;
+        border-bottom: 2px solid #F5DDE1;
+        margin-bottom: 28px;
+    }
+
+    .report-kicker {
+        color: #8B0025;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .report-title {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 34px;
+        line-height: 1.1;
+        color: #242024;
+        margin: 0 0 6px;
+    }
+
+    .report-title span {
+        color: #8B0025;
+    }
+
+    .report-meta {
+        text-align: right;
+        font-size: 12.5px;
+        color: #62575C;
+        line-height: 1.6;
+    }
+
+    .report-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .report-stat-card {
+        background: #FFFAF8;
+        border: 1px solid #F0DCE1;
+        border-radius: 18px;
+        padding: 18px;
+    }
+
+    .report-stat-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #62575C;
+        margin-bottom: 8px;
+    }
+
+    .report-stat-value {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #8B0025;
+        line-height: 1.1;
+    }
+
+    .report-stat-sub {
+        font-size: 12px;
+        color: #62575C;
+        margin-top: 6px;
+    }
+
+    .report-section {
+        margin-bottom: 28px;
+    }
+
+    .report-section h2 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 20px;
+        color: #242024;
+        margin: 0 0 12px;
+    }
+
+    .report-charts-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 16px;
+    }
+
+    .report-chart-card {
+        background: #FFFAF8;
+        border: 1px solid #F0DCE1;
+        border-radius: 18px;
+        padding: 18px;
+    }
+
+    .report-chart-title {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #8B0025;
+        margin-bottom: 12px;
+    }
+
+    .report-chart-box {
+        position: relative;
+        height: 220px;
+        width: 100%;
+    }
+
+    .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    .report-table th,
+    .report-table td {
+        padding: 10px 12px;
+        text-align: left;
+        border-bottom: 1px solid #F0E1E4;
+    }
+
+    .report-table th {
+        background: #FFF1F3;
+        color: #8B0025;
+        font-weight: 700;
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: .6px;
+    }
+
+    .report-profile-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        background: #FFFAF8;
+        border: 1px solid #F0DCE1;
+        border-radius: 16px;
+        padding: 16px;
+    }
+
+    .report-profile-item span {
+        display: block;
+        font-size: 11px;
+        color: #62575C;
+        margin-bottom: 4px;
+    }
+
+    .report-profile-item strong {
+        font-size: 15px;
+        color: #242024;
+    }
+
+    .report-disclaimer {
+        background: #FFF1F3;
+        border-left: 4px solid #8B0025;
+        border-radius: 10px;
+        padding: 14px 18px;
+        font-size: 12px;
+        color: #62575C;
+        line-height: 1.6;
+        margin-top: 24px;
+    }
+
+    @media (max-width: 720px) {
+        .report-sheet {
+            padding: 24px;
+        }
+        .report-header {
+            flex-direction: column;
+        }
+        .report-meta {
+            text-align: left;
+        }
+        .report-stats-grid,
+        .report-profile-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .report-charts-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Clean A4 PDF Print Layout */
+    @media print {
+        @page {
+            size: A4;
+            margin: 14mm;
+        }
+
+        body {
+            background: #fff !important;
+        }
+
+        .site-header,
+        .site-footer,
+        .ambient,
+        .report-toolbar {
+            display: none !important;
+        }
+
+        .site-main,
+        .page-shell,
+        .report-shell {
+            padding: 0 !important;
+            margin: 0 !important;
+            max-width: 100% !important;
+            width: 100% !important;
+        }
+
+        .report-sheet {
+            border: 0 !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="report-shell">
+    <div class="report-toolbar">
+        <div>
+            <div class="report-kicker">Downloadable Summary</div>
+            <p style="margin:0; font-size:14px;">Preview your personal PCOS-Twin statistical report below and save it as a PDF.</p>
+        </div>
+        <div class="report-actions">
+            <a href="{{ url_for('main.privacy_export') }}" class="report-btn report-btn-secondary">Export JSON Data</a>
+            <button type="button" class="report-btn report-btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+    </div>
+
+    <div class="report-sheet">
+        <header class="report-header">
+            <div>
+                <div class="report-kicker">PCOS-Twin · Personal Health & Statistical Report</div>
+                <h1 class="report-title">Health <span>Summary</span></h1>
+                <p style="margin:0; font-size:13.5px;">Prepared for <strong>{{ user.name if user else 'User' }}</strong></p>
+            </div>
+            <div class="report-meta">
+                <div><strong>Generated:</strong> {{ generated_at }}</div>
+                <div><strong>Model:</strong> Random Forest (36 Non-Ultrasound Features)</div>
+                <div><strong>Validation:</strong> 85.32% Accuracy · 88.05% ROC-AUC</div>
+            </div>
+        </header>
+
+        <div class="report-stats-grid">
+            <div class="report-stat-card">
+                <div class="report-stat-label">Latest Risk Score</div>
+                <div class="report-stat-value">
+                    {% if prediction %}{{ '%.1f'|format(prediction.risk_probability) }}%{% else %}—{% endif %}
+                </div>
+                <div class="report-stat-sub">
+                    {% if prediction %}{{ prediction.risk_category }}{% else %}No assessment yet{% endif %}
+                </div>
+            </div>
+
+            <div class="report-stat-card">
+                <div class="report-stat-label">Total Assessments</div>
+                <div class="report-stat-value">{{ predictions|length }}</div>
+                <div class="report-stat-sub">Saved predictions</div>
+            </div>
+
+            <div class="report-stat-card">
+                <div class="report-stat-label">Wellness Logs</div>
+                <div class="report-stat-value">{{ wellness_count }}</div>
+                <div class="report-stat-sub">Recorded entries</div>
+            </div>
+
+            <div class="report-stat-card">
+                <div class="report-stat-label">Cycle Entries</div>
+                <div class="report-stat-value">{{ cycle_count }}</div>
+                <div class="report-stat-sub">Tracked dates</div>
+            </div>
+        </div>
+
+        <div class="report-section">
+            <h2>Saved Profile Snapshot</h2>
+            <div class="report-profile-grid">
+                <div class="report-profile-item">
+                    <span>Age</span>
+                    <strong>{{ profile.age ~ ' yrs' if profile.age else '—' }}</strong>
+                </div>
+                <div class="report-profile-item">
+                    <span>Height</span>
+                    <strong>{{ profile.height ~ ' cm' if profile.height else '—' }}</strong>
+                </div>
+                <div class="report-profile-item">
+                    <span>Weight</span>
+                    <strong>{{ profile.weight ~ ' kg' if profile.weight else '—' }}</strong>
+                </div>
+                <div class="report-profile-item">
+                    <span>Calculated BMI</span>
+                    <strong>{{ bmi if bmi else '—' }}</strong>
+                </div>
+            </div>
+        </div>
+
+        {% if predictions %}
+        <div class="report-section">
+            <h2>Visual Analytics</h2>
+            <div class="report-charts-grid">
+                <div class="report-chart-card">
+                    <div class="report-chart-title">Risk Probability Trend</div>
+                    <div class="report-chart-box">
+                        <canvas id="riskTrendChart"></canvas>
+                    </div>
+                </div>
+                <div class="report-chart-card">
+                    <div class="report-chart-title">Assessment Risk Tiers</div>
+                    <div class="report-chart-box">
+                        <canvas id="riskTierChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="report-section">
+            <h2>Assessment History</h2>
+            {% if predictions %}
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Estimated Risk</th>
+                        <th>Classification</th>
+                        <th>Risk Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in predictions %}
+                    <tr>
+                        <td>{{ item.created_at.strftime('%d %b %Y, %I:%M %p') if item.created_at else '—' }}</td>
+                        <td><strong>{{ '%.2f'|format(item.risk_probability) }}%</strong></td>
+                        <td>{{ item.prediction_label }}</td>
+                        <td>{{ item.risk_category }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="font-size:13px;">No prediction records are available yet. Complete an assessment to populate this table.</p>
+            {% endif %}
+        </div>
+
+        <div class="report-disclaimer">
+            <strong>Disclaimer:</strong> This report is generated from user-entered data and a Random Forest machine learning model trained on 541 clinical records (36 non-ultrasound features). It is provided strictly for educational and self-tracking purposes and does <strong>not</strong> constitute a medical diagnosis or replace evaluation by a qualified healthcare professional.
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    {% if predictions %}
+    const rawPredictions = [
+        {% for item in predictions|reverse %}
+        {
+            date: "{{ item.created_at.strftime('%d %b') if item.created_at else 'Run ' ~ loop.index }}",
+            risk: {{ '%.2f'|format(item.risk_probability) }},
+            category: "{{ item.risk_category }}"
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const trendCanvas = document.getElementById("riskTrendChart");
+    if (trendCanvas && rawPredictions.length) {
+        new Chart(trendCanvas, {
+            type: "line",
+            data: {
+                labels: rawPredictions.map(p => p.date),
+                datasets: [{
+                    label: "Estimated Risk (%)",
+                    data: rawPredictions.map(p => p.risk),
+                    borderColor: "#8B0025",
+                    backgroundColor: "rgba(139, 0, 37, 0.12)",
+                    borderWidth: 2.5,
+                    pointBackgroundColor: "#8B0025",
+                    pointRadius: 4,
+                    fill: true,
+                    tension: 0.35
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100,
+                        ticks: {
+                            callback: v => v + "%",
+                            color: "#62575C",
+                            font: { size: 11 }
+                        },
+                        grid: { color: "rgba(139, 0, 37, 0.08)" }
+                    },
+                    x: {
+                        ticks: {
+                            color: "#62575C",
+                            font: { size: 11 }
+                        },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    }
+
+    let lower = 0, mid = 0, higher = 0;
+    rawPredictions.forEach(p => {
+        if (p.risk < 30) lower++;
+        else if (p.risk < 60) mid++;
+        else higher++;
+    });
+
+    const tierCanvas = document.getElementById("riskTierChart");
+    if (tierCanvas) {
+        new Chart(tierCanvas, {
+            type: "doughnut",
+            data: {
+                labels: ["Lower (<30%)", "Intermediate (30–59%)", "Higher (≥60%)"],
+                datasets: [{
+                    data: [lower, mid, higher],
+                    backgroundColor: ["#77C9A9", "#E9B8C4", "#8B0025"],
+                    borderWidth: 2,
+                    borderColor: "#FFFAF8"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                cutout: "62%",
+                plugins: {
+                    legend: {
+                        position: "bottom",
+                        labels: {
+                            boxWidth: 12,
+                            color: "#242024",
+                            font: { size: 11 }
+                        }
+                    }
+                }
+            }
+        });
+    }
+    {% endif %}
+
+    // Auto-trigger Save as PDF when arriving from /result "Download Report"
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("autoprint") === "1") {
+        setTimeout(() => {
+            window.print();
+        }, 400);
+    }
+});
+</script>
+{% endblock %}

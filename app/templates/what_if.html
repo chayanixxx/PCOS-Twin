@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}What-If Simulation | PCOS TWIN{% endblock %}
+{% block content %}<section class="module-wrap">
+    <div class="module-hero">
+        <div>
+            <div class="module-kicker">Explore possibilities</div>
+            <h1>What-If Simulation</h1>
+            <p>Explore hypothetical profile changes. This is an educational simulation, not a forecast of medical
+                outcomes or a treatment recommendation.</p>
+        </div>
+    </div>
+    <div class="module-grid">
+        <article class="module-card">
+            <h2>Adjust your scenario</h2>
+            <form id="scenarioForm" class="module-form"><label>Scenario name<input name="name" value="My scenario"
+                        maxlength="120"></label><label>Sleep hours<input name="sleep" type="number" min="0" max="24"
+                        step=".5" value="7"></label><label>Exercise days / week<input name="exercise" type="number"
+                        min="0" max="7" value="3"></label><label>Stress level<select name="stress">
+                        <option>Moderate</option>
+                        <option>Low</option>
+                        <option>High</option>
+                    </select></label>
+                <div style="grid-column:1/-1"><button class="module-btn">Save scenario</button><span id="scenarioStatus"
+                        role="status"></span></div>
+            </form>
+        </article>
+        <article class="module-card">
+            <h2>Understand the limits</h2>
+            <p>Changing lifestyle values here does not alter your clinical risk or guarantee a change in your model
+                prediction. We save your scenario so you can reflect on it later.</p>
+        </article>
+    </div>
+</section>{% endblock %}
+{% block scripts %}
+<script>document.getElementById('scenarioForm')?.addEventListener('submit', async e => { e.preventDefault(); let s = document.getElementById('scenarioStatus'); try { let r = await fetch('{{ url_for("main.scenario_api") }}', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(e.target))) }); let j = await r.json(); s.textContent = j.success ? 'Scenario saved.' : (j.error || 'Could not save.') } catch (_) { s.textContent = 'Network error.' } });</script>
+{% endblock %}

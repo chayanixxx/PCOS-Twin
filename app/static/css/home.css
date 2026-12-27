@@ -1,0 +1,470 @@
+/* Welcome page — preserve the existing PCOS-Twin rose welcome design */
+.home-page {
+    background: #fff8f8;
+    color: #39252c
+}
+
+.home-page .site-main {
+    padding-top: 0
+}
+
+.home-page .pt-home {
+    width: min(1320px, calc(100% - 36px));
+    margin: 22px auto 60px;
+    font-family: 'DM Sans', sans-serif
+}
+
+.pt-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    align-items: center;
+    gap: 24px;
+    min-height: 540px;
+    padding: clamp(28px, 5vw, 68px);
+    overflow: hidden;
+    border: 1px solid #f1d5dc;
+    border-radius: 30px;
+    background: radial-gradient(circle at 82% 22%, #fff 0 10%, transparent 34%), linear-gradient(120deg, #fff0f2 0%, #fffaf8 55%, #fbe8ed 100%);
+    box-shadow: 0 18px 48px #77162c12
+}
+
+.pt-hero:before {
+    content: "";
+    position: absolute;
+    inset: auto -90px -170px auto;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    background: #f7d8e0;
+    opacity: .38
+}
+
+.pt-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px
+}
+
+.pt-eyebrow,
+.pt-section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #a20d3b;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .15em
+}
+
+.pt-eyebrow:before {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: #ba3158
+}
+
+.pt-heading {
+    margin: 18px 0 5px;
+    font: 800 clamp(3rem, 6vw, 5.6rem)/.98 'Playfair Display', Georgia, serif;
+    letter-spacing: -.055em;
+    color: #3d252c
+}
+
+.pt-heading span,
+.pt-tagline span {
+    color: #a20d3b
+}
+
+.pt-tagline {
+    font: 600 clamp(1.2rem, 2vw, 1.6rem) 'Playfair Display', Georgia, serif;
+    margin: 12px 0;
+    color: #51343d
+}
+
+.pt-description {
+    max-width: 530px;
+    color: #806a72;
+    line-height: 1.8;
+    font-size: 1rem
+}
+
+.pt-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 24px 0 30px
+}
+
+.pt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 999px;
+    padding: 13px 21px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: .9rem;
+    transition: .2s
+}
+
+.pt-btn:hover {
+    transform: translateY(-2px)
+}
+
+.pt-btn-primary {
+    background: linear-gradient(135deg, #9b092f, #c51d4b);
+    color: #fff;
+    box-shadow: 0 9px 20px #a20d3b2b
+}
+
+.pt-btn-secondary {
+    border: 1px solid #dca6b5;
+    color: #951037;
+    background: #fff9
+}
+
+.pt-highlights {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    padding: 14px;
+    border: 1px solid #f0dbe0;
+    border-radius: 20px;
+    background: #ffffffb8;
+    backdrop-filter: blur(10px)
+}
+
+.pt-highlight {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 5px;
+    color: #684651;
+    text-decoration: none;
+    font-size: .76rem;
+    font-weight: 700;
+    line-height: 1.35
+}
+
+.pt-highlight-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff0f3;
+    color: #ad1743;
+    font-size: 1.25rem
+}
+
+.pt-art {
+    position: relative;
+    min-height: 430px;
+    display: grid;
+    place-items: center
+}
+
+.pt-orb {
+    position: absolute;
+    width: min(90%, 440px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff 0, #fce1e8 50%, #f5cbd6 100%);
+    box-shadow: inset 0 0 50px #fff8
+}
+
+.pt-art-inner {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 440px);
+    display: grid;
+    place-items: center
+}
+
+.pt-ruby {
+    width: 100%;
+    display: grid;
+    place-items: center
+}
+
+.pt-ruby .avatar-hero {
+    max-width: 100%;
+    max-height: 440px
+}
+
+.pt-decoration {
+    position: absolute;
+    z-index: 2;
+    color: #d85b7b;
+    font-size: 2rem
+}
+
+.pt-decoration-one {
+    top: 12%;
+    left: 12%
+}
+
+.pt-decoration-two {
+    top: 23%;
+    right: 9%
+}
+
+.pt-decoration-three {
+    bottom: 18%;
+    left: 8%
+}
+
+.pt-art-caption {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: 5%;
+    display: grid;
+    gap: 4px;
+    padding: 13px 18px;
+    border: 1px solid #f0d5dc;
+    border-radius: 16px;
+    background: #fffdf1ed;
+    box-shadow: 0 8px 22px #6d1b3010
+}
+
+.pt-art-caption strong {
+    color: #9b123a;
+    font-family: 'Playfair Display', serif
+}
+
+.pt-art-caption span {
+    font-size: .75rem;
+    color: #806a72
+}
+
+.pt-steps,
+.pt-features-section,
+.pt-footer {
+    margin: 52px 0
+}
+
+.pt-section-heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 28px
+}
+
+.pt-section-title {
+    font: 700 clamp(1.8rem, 3.4vw, 2.7rem)/1.15 'Playfair Display', Georgia, serif;
+    color: #572c39;
+    margin: 10px 0
+}
+
+.pt-section-title span {
+    color: #a20d3b
+}
+
+.pt-title-line {
+    display: block;
+    width: 58px;
+    height: 3px;
+    border-radius: 4px;
+    background: #b31747;
+    margin: 15px auto
+}
+
+.pt-section-heading p {
+    color: #846e76;
+    line-height: 1.7
+}
+
+.pt-step-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px
+}
+
+.pt-step,
+.pt-feature-card {
+    display: flex;
+    gap: 14px;
+    padding: 22px;
+    border: 1px solid #f0dce1;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 25px #77162c08
+}
+
+.pt-step-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #fff0f3;
+    color: #a20d3b;
+    font-size: 1.3rem
+}
+
+.pt-step-number {
+    font-size: .72rem;
+    font-weight: 800;
+    color: #b5234e;
+    letter-spacing: .1em
+}
+
+.pt-step h3,
+.pt-feature-card h3 {
+    font: 700 1.1rem 'Playfair Display', Georgia, serif;
+    color: #713246;
+    margin: 5px 0
+}
+
+.pt-step p,
+.pt-feature-card p {
+    font-size: .88rem;
+    color: #846e76;
+    line-height: 1.6;
+    margin: 0
+}
+
+.pt-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px
+}
+
+.pt-feature-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: .2s
+}
+
+.pt-feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px #77162c12
+}
+
+.pt-feature-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #fff0f3;
+    color: #a20d3b;
+    font-size: 1.3rem;
+    margin-bottom: 12px
+}
+
+.pt-footer {
+    padding: 30px;
+    border-radius: 24px;
+    background: #fff0f3;
+    border: 1px solid #f0dce1
+}
+
+.pt-footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 24px
+}
+
+.pt-footer-column {
+    display: grid;
+    align-content: start;
+    gap: 10px
+}
+
+.pt-footer-column h3 {
+    font: 700 1.1rem 'Playfair Display', serif;
+    color: #79112f
+}
+
+.pt-footer-column a {
+    color: #765b65;
+    text-decoration: none;
+    font-size: .88rem
+}
+
+.pt-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #ebcbd4;
+    color: #856e76;
+    font-size: .8rem
+}
+
+.pt-footer-disclaimer {
+    margin-top: 14px;
+    color: #8a737b;
+    font-size: .75rem;
+    line-height: 1.6
+}
+
+@media(max-width:900px) {
+    .pt-hero {
+        grid-template-columns: 1fr;
+        min-height: 0
+    }
+
+    .pt-art {
+        min-height: 350px
+    }
+
+    .pt-art-inner {
+        max-width: 350px
+    }
+
+    .pt-step-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .pt-feature-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .pt-footer-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+}
+
+@media(max-width:560px) {
+    .home-page .pt-home {
+        width: calc(100% - 20px);
+        margin: 10px auto 35px
+    }
+
+    .pt-hero {
+        padding: 24px 18px;
+        border-radius: 22px
+    }
+
+    .pt-highlights {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .pt-art {
+        min-height: 290px
+    }
+
+    .pt-art-inner {
+        max-width: 290px
+    }
+
+    .pt-step-grid,
+    .pt-feature-grid,
+    .pt-footer-grid {
+        grid-template-columns: 1fr
+    }
+
+    .pt-footer-bottom {
+        display: block
+    }
+
+    .pt-footer-bottom p {
+        margin: 7px 0
+    }
+}

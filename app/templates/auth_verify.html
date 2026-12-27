@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Verify email | PCOS-Twin{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Check your email</h1>
+  <p>Enter the six-digit verification code we sent you. It expires in five minutes.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<p class="auth-message {{ category }}">{{ message }}</p>{% endfor %}
+  {% endwith %}
+  <form method="post">
+    <label for="otp">Verification code</label>
+    <input id="otp" name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code">
+    <button type="submit">Verify and continue</button>
+  </form>
+  <p><a href="{{ url_for('auth.login') }}">Request another code</a></p>
+</section>
+<style>
+.auth-card{max-width:480px;margin:3rem auto;padding:2rem;border-radius:22px;background:#fff;box-shadow:0 15px 50px #5a15301a}
+.auth-card h1{color:#8b0025}.auth-card label{display:block;margin:1rem 0 .35rem;font-weight:600}
+.auth-card input{box-sizing:border-box;width:100%;padding:.85rem;border:1px solid #e4cbd3;border-radius:10px;letter-spacing:.3em}
+.auth-card button{width:100%;margin-top:1.4rem;padding:.9rem;border:0;border-radius:12px;background:#8b0025;color:white;font-weight:700;cursor:pointer}
+.auth-message{padding:.7rem;border-radius:8px}.auth-message.error{background:#ffe9ed}.auth-message.success{background:#e8f7ed}
+</style>
+{% endblock %}

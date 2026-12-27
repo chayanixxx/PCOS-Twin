@@ -1,0 +1,4 @@
+WELCOME PAGE RESTORED
+The previous patch introduced a new home.css and linked it from welcome.html, overriding the original homepage styles already present in app/static/css/style.css.
+This correction removes that added link and file. The original welcome.html structure and original style.css homepage rules are retained.
+All other project changes are carried forward. ML and data directories are unchanged from the previous patch.

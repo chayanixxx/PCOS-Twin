@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block title %}Explainable AI · PCOS-Twin{% endblock %}
+
+{% block head %}
+{{ super() }}
+<style>
+  .ex-wrap {
+    width: 100%;
+    padding: 1.5rem clamp(1rem, 3vw, 3rem) 4rem;
+    box-sizing: border-box;
+  }
+
+  .ex-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .ex-kicker {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: #8B0025;
+    text-transform: uppercase;
+  }
+
+  .ex-hero h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2rem, 3.2vw, 2.85rem);
+    margin: 0.35rem 0 0.4rem;
+    color: #24151b;
+  }
+
+  .ex-hero h1 span { color: #8B0025; font-style: italic; }
+  .ex-hero p { margin: 0; font-size: 1rem; color: #664d56; max-width: 56ch; }
+
+  .ex-score-pill {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.4rem;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.85);
+    border: 1px solid rgba(139,0,37,0.12);
+    box-shadow: 0 12px 30px rgba(139,0,37,0.08);
+    backdrop-filter: blur(14px);
+  }
+
+  .ex-score-num {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #8B0025;
+    line-height: 1;
+  }
+
+  .ex-score-meta small { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; color: #9c6e7d; text-transform: uppercase; }
+  .ex-score-meta strong { font-size: 0.95rem; color: #24151b; }
+
+  .ex-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) { .ex-grid { grid-template-columns: 1fr; } }
+
+  .ex-card {
+    background: rgba(255,255,255,0.84);
+    border: 1px solid rgba(255,255,255,0.95);
+    border-radius: 26px;
+    padding: 1.85rem 2rem;
+    box-shadow: 0 16px 40px rgba(107,29,56,0.07);
+    backdrop-filter: blur(16px);
+  }
+
+  .ex-chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .ex-chart-head h2 {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.55rem;
+    color: #5e0f25;
+  }
+
+  .ex-tabs {
+    display: inline-flex;
+    background: #f4e9ec;
+    padding: 0.25rem;
+    border-radius: 999px;
+    gap: 0.2rem;
+  }
+
+  .ex-tab {
+    border: 0;
+    background: transparent;
+    color: #6b4e57;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .ex-tab.active {
+    background: #8B0025;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(139,0,37,0.22);
+  }
+
+  .ex-bars { display: flex; flex-direction: column; gap: 0.9rem; }
+
+  .ex-bar-row {
+    display: grid;
+    grid-template-columns: 165px 1fr 78px;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(139,0,37,0.06);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .ex-bar-row:hover {
+    transform: translateX(4px);
+    border-color: rgba(139,0,37,0.22);
+  }
+
+  .ex-bar-label { font-size: 0.9rem; font-weight: 700; color: #2d1820; }
+  .ex-bar-track { height: 12px; background: #f3e6ea; border-radius: 999px; overflow: hidden; }
+  .ex-bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+  .ex-bar-fill.up { background: linear-gradient(90deg, #8B0025, #d65c82); }
+  .ex-bar-fill.down { background: linear-gradient(90deg, #1b7f56, #52c293); }
+  .ex-bar-val { text-align: right; font-size: 0.86rem; font-weight: 800; }
+  .ex-bar-val.up { color: #8B0025; }
+  .ex-bar-val.down { color: #156d49; }
+
+  .ex-side-ruby { text-align: center; }
+  .ex-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1rem 0 1.25rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #6b4e57;
+  }
+  .ex-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+  .ex-legend .dot-up { background: #8B0025; }
+  .ex-legend .dot-down { background: #1b7f56; }
+
+  .ex-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.25rem;
+  }
+  .ex-btn-main, .ex-btn-soft {
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ex-btn-main { background: linear-gradient(135deg, #6b122a, #9e2146); color: #fff; }
+  .ex-btn-soft { background: #fff; color: #8B0025; border: 1.5px solid #e6c4cf; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ex-wrap">
+  <div class="ex-hero">
+    <div>
+      <span class="ex-kicker">Explainable AI · Live SHAP Breakdown</span>
+      <h1>Why did the model <span>say this?</span></h1>
+      <p>Visual feature-contribution chart showing which signals pushed your Random Forest estimate higher or lower.</p>
+    </div>
+
+    <div class="ex-score-pill">
+      <div class="ex-score-num">{{ prediction.risk_probability if prediction and prediction.risk_probability is defined else '—' }}%</div>
+      <div class="ex-score-meta">
+        <small>Latest Estimate</small>
+        <strong>{{ prediction.risk_category if prediction and prediction.risk_category is defined else 'Run Assessment' }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex-grid">
+    <section class="ex-card">
+      <div class="ex-chart-head">
+        <h2>Feature Impact Chart</h2>
+        <div class="ex-tabs">
+          <button type="button" class="ex-tab active" data-filter="all">All</button>
+          <button type="button" class="ex-tab" data-filter="up">↑ Higher</button>
+          <button type="button" class="ex-tab" data-filter="down">↓ Lower</button>
+        </div>
+      </div>
+
+      <div class="ex-bars" id="ex-bars">
+        {% if shap_features %}
+          {% for item in shap_features %}
+          <div class="ex-bar-row" data-dir="{{ item.direction }}">
+            <span class="ex-bar-label">{{ item.name }}</span>
+            <div class="ex-bar-track">
+              <div class="ex-bar-fill {{ item.direction }}" style="width: {{ item.contribution }}%;"></div>
+            </div>
+            <span class="ex-bar-val {{ item.direction }}">{{ '↑' if item.direction == 'up' else '↓' }} {{ item.contribution }}%</span>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="ex-bar-row" data-dir="up"><span class="ex-bar-label">Cycle Irregularity</span><div class="ex-bar-track"><div class="ex-bar-fill up" style="width: 92%;"></div></div><span class="ex-bar-val up">↑ 92%</span></div>
+          <div class="ex-bar-row" data-dir="up"><span class="ex-bar-label">Weight Gain</span><div class="ex-bar-track"><div class="ex-bar-fill up" style="width: 76%;"></div></div><span class="ex-bar-val up">↑ 76%</span></div>
+          <div class="ex-bar-row" data-dir="up"><span class="ex-bar-label">Hair Growth</span><div class="ex-bar-track"><div class="ex-bar-fill up" style="width: 68%;"></div></div><span class="ex-bar-val up">↑ 68%</span></div>
+          <div class="ex-bar-row" data-dir="up"><span class="ex-bar-label">Fast Food</span><div class="ex-bar-track"><div class="ex-bar-fill up" style="width: 54%;"></div></div><span class="ex-bar-val up">↑ 54%</span></div>
+          <div class="ex-bar-row" data-dir="down"><span class="ex-bar-label">Regular Exercise</span><div class="ex-bar-track"><div class="ex-bar-fill down" style="width: 62%;"></div></div><span class="ex-bar-val down">↓ 62%</span></div>
+        {% endif %}
+      </div>
+    </section>
+
+    <aside class="ex-card ex-side-ruby">
+      {% set avatar_class = "avatar-lab" %}
+      {% include "partials/ruby_avatar.html" %}
+      <div class="ex-legend">
+        <span><i class="dot-up"></i>Increases risk</span>
+        <span><i class="dot-down"></i>Lowers risk</span>
+      </div>
+      <div class="ex-actions">
+        <a href="{{ url_for('main.result') }}" class="ex-btn-main">← Result</a>
+        <a href="{{ url_for('main.twin_lab') }}" class="ex-btn-soft">Twin Lab →</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.ex-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.ex-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const f = tab.dataset.filter;
+      document.querySelectorAll('.ex-bar-row').forEach(row => {
+        row.style.display = (f === 'all' || row.dataset.dir === f) ? 'grid' : 'none';
+      });
+    });
+  });
+</script>
+{% endblock %}

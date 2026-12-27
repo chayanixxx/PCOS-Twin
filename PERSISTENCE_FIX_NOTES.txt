@@ -1,0 +1,18 @@
+PCOS-Twin persistence repair
+
+What changed:
+1. Each successful /api/run-prediction and /api/predict call now inserts a PredictionRecord row in the existing SQLite database.
+2. Dashboard and History read the signed-in user's records from SQLite instead of relying on browser session history.
+3. History percentage display no longer multiplies a percentage by 100 a second time.
+
+Profile/photo finding:
+- The existing profile API already saves profile fields and the photo data URI in UserProfile.health_data.
+- The uploaded instance/pcos_twin.db contains a photo for user ID 2, but not for user ID 1.
+- Sign in with the same email account that originally uploaded the photo. The repair does not alter profile photos or profile rows.
+
+Important:
+- Back up instance/pcos_twin.db before applying any changes.
+- Keep the existing instance/pcos_twin.db file. Do not delete it.
+- Replace the corresponding files in your project with this ZIP's app/routes.py and app/templates/history.html.
+- Restart Flask, sign in, run one new test prediction, then visit /history and /dashboard.
+- Existing predictions that were only held in an old browser session cannot be reconstructed into SQLite automatically. New predictions will be persisted.

@@ -1,0 +1,594 @@
+
+{% extends "base.html" %}
+
+{% block title %}PCOS TWIN | Your Health, Your Mirror, Your Twin{% endblock %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+
+<div class="pt-home">
+
+    <!-- ======================================
+         01. HERO SECTION
+    ======================================= -->
+
+    <section class="pt-hero">
+
+        <div class="pt-hero-content">
+
+            <span class="pt-eyebrow">
+                AI-POWERED PCOS PREDICTION
+            </span>
+
+            <h1 class="pt-heading">
+                PCOS <span>TWIN</span>
+            </h1>
+
+            <p class="pt-tagline">
+                Your Health. Your Mirror. Your <span>Twin.</span>
+            </p>
+
+            <p class="pt-description">
+                An intelligent PCOS prediction system that helps
+                you explore your health indicators, understand your
+                personal risk factors and discover meaningful
+                health insights through data-driven technology.
+            </p>
+
+            <div class="pt-actions">
+
+                <a href="{{ url_for('main.prediction') }}"
+                   class="pt-btn pt-btn-primary">
+                    <span>♧</span>
+                    Check Your Risk
+                    <span>→</span>
+                </a>
+
+                <a href="{{ url_for('main.meet_ruby') }}"
+                   class="pt-btn pt-btn-secondary">
+                    <span>♡</span>
+                    Meet Ruby
+                </a>
+
+            </div>
+
+            <!-- FOUR FEATURE HIGHLIGHTS -->
+
+            <div class="pt-highlights" id="features">
+
+                <a href="{{ url_for('main.prediction') }}"
+                   class="pt-highlight">
+                    <div class="pt-highlight-icon">♧</div>
+                    <span>AI-Based<br>Prediction</span>
+                </a>
+
+                <a href="{{ url_for('main.history') }}"
+                   class="pt-highlight">
+                    <div class="pt-highlight-icon">▥</div>
+                    <span>Personalized<br>Risk Analysis</span>
+                </a>
+
+                <a href="{{ url_for('main.wellness') }}"
+                   class="pt-highlight">
+                    <div class="pt-highlight-icon">♡</div>
+                    <span>Lifestyle<br>Recommendations</span>
+                </a>
+
+                <a href="{{ url_for('main.model_info') }}"
+                   class="pt-highlight">
+                    <div class="pt-highlight-icon">▤</div>
+                    <span>Reliable<br>Health Insights</span>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO ARTWORK -->
+
+        <div class="pt-art">
+
+            <div class="pt-orb"></div>
+
+            <span class="pt-decoration pt-decoration-one">❀</span>
+            <span class="pt-decoration pt-decoration-two">✧</span>
+            <span class="pt-decoration pt-decoration-three">♡</span>
+
+            <div class="pt-art-inner">
+
+                <div class="pt-ruby">
+                    {% set avatar_class = "avatar-hero" %}
+                    {% include "partials/ruby_avatar.html" %}
+                </div>
+
+            </div>
+
+            <div class="pt-art-caption">
+                <strong>Stronger. Healthier. You ♡</strong>
+                <span>Your journey starts with understanding.</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         02. HOW IT WORKS
+    ======================================= -->
+
+    <section class="pt-steps" id="how-it-works">
+
+        <div class="pt-section-heading">
+            <span class="pt-section-eyebrow">YOUR JOURNEY</span>
+
+            <h2 class="pt-section-title">
+                Simple Steps to Know Your PCOS Risk
+            </h2>
+
+            <span class="pt-title-line"></span>
+
+            <p>
+                A simple, interactive journey to explore your
+                health information and understand your model estimate.
+            </p>
+        </div>
+
+
+        <div class="pt-step-grid">
+
+            <article class="pt-step">
+                <div class="pt-step-icon">▤</div>
+                <div>
+                    <span class="pt-step-number">01</span>
+                    <h3>Enter Your Details</h3>
+                    <p>
+                        Provide your health and lifestyle information.
+                    </p>
+                </div>
+            </article>
+
+            <article class="pt-step">
+                <div class="pt-step-icon">⚙</div>
+                <div>
+                    <span class="pt-step-number">02</span>
+                    <h3>AI Analysis</h3>
+                    <p>
+                        Our trained prediction model analyses
+                        your submitted information.
+                    </p>
+                </div>
+            </article>
+
+            <article class="pt-step">
+                <div class="pt-step-icon">▥</div>
+                <div>
+                    <span class="pt-step-number">03</span>
+                    <h3>Get Your Prediction</h3>
+                    <p>
+                        Explore your estimated risk and
+                        contributing factors.
+                    </p>
+                </div>
+            </article>
+
+            <article class="pt-step">
+                <div class="pt-step-icon">♡</div>
+                <div>
+                    <span class="pt-step-number">04</span>
+                    <h3>Personalized Guidance</h3>
+                    <p>
+                        Discover helpful information and
+                        possible next steps.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         03. PLATFORM FEATURES
+    ======================================= -->
+
+    <section class="pt-features-section">
+
+        <div class="pt-section-heading">
+            <span class="pt-section-eyebrow">EXPLORE PCOS TWIN</span>
+
+            <h2 class="pt-section-title">
+                Everything in One <span>Personal Space</span>
+            </h2>
+
+            <p>
+                Explore your digital twin, health indicators,
+                prediction insights and interactive tools.
+            </p>
+        </div>
+
+
+        <div class="pt-feature-grid">
+
+            <article class="pt-feature-card">
+                <div class="pt-feature-icon">♡</div>
+                <span class="pt-card-number">01 / PREDICTION</span>
+                <h3>PCOS Risk Prediction</h3>
+                <p>
+                    Submit your health information and explore
+                    a machine-learning-based risk estimate.
+                </p>
+                <a href="{{ url_for('main.profile') }}">Explore prediction →</a>
+            </article>
+
+
+            <article class="pt-feature-card">
+                <div class="pt-feature-icon">✧</div>
+                <span class="pt-card-number">02 / DIGITAL TWIN</span>
+                <h3>Your Personal Ruby</h3>
+                <p>
+                    Create and customize your digital companion
+                    with your preferred appearance.
+                </p>
+                <a href="{{ url_for('main.customize') }}">Create your twin →</a>
+            </article>
+
+
+            <article class="pt-feature-card">
+                <div class="pt-feature-icon">⌁</div>
+                <span class="pt-card-number">03 / SIMULATION</span>
+                <h3>What-if Simulation</h3>
+                <p>
+                    Experiment with input changes and observe
+                    how the model's estimated output changes.
+                </p>
+                <a href="{{ url_for('main.twin_lab') }}">Open Twin Lab →</a>
+            </article>
+
+
+            <article class="pt-feature-card">
+                <div class="pt-feature-icon">▦</div>
+                <span class="pt-card-number">04 / TRACKING</span>
+                <h3>Health Tracking</h3>
+                <p>
+                    Record health information and explore
+                    your personal wellness journey.
+                </p>
+                <a href="{{ url_for('main.wellness') }}">Track your health →</a>
+            </article>
+
+
+            <article class="pt-feature-card">
+                <div class="pt-feature-icon">◷</div>
+                <span class="pt-card-number">05 / HISTORY</span>
+                <h3>Prediction History</h3>
+                <p>
+                    Revisit your saved prediction results
+                    and compare your previous estimates.
+                </p>
+                <a href="{{ url_for('main.history') }}">View history →</a>
+            </article>
+
+
+            <article class="pt-feature-card">
+                <div class="pt-feature-icon">▤</div>
+                <span class="pt-card-number">06 / EXPLAINABILITY</span>
+                <h3>Understand Your Results</h3>
+                <p>
+                    Explore the factors behind your model
+                    estimate through explainable insights.
+                </p>
+                <a href="{{ url_for('main.explain') }}">Explore insights →</a>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         04. MEET RUBY
+    ======================================= -->
+
+    <section class="pt-ruby-section">
+
+        <div class="pt-ruby-visual">
+
+            <div class="pt-ruby-glow"></div>
+
+            {% set avatar_class = "avatar-story" %}
+            {% include "partials/ruby_avatar.html" %}
+
+        </div>
+
+
+        <div class="pt-ruby-content">
+
+            <span class="pt-section-eyebrow">
+                YOUR DIGITAL COMPANION
+            </span>
+
+            <h2>
+                Meet <span>Ruby.</span><br>
+                Your Twin, Your Journey.
+            </h2>
+
+            <p>
+                Ruby represents the visual side of PCOS-Twin.
+                Customize her appearance and explore your
+                health journey through an interactive experience.
+            </p>
+
+            <div class="pt-ruby-points">
+                <div><span>♡</span> Personalize your digital twin</div>
+                <div><span>♡</span> Explore your health information</div>
+                <div><span>♡</span> Understand your prediction journey</div>
+            </div>
+
+            <a href="{{ url_for('main.meet_ruby') }}"
+               class="pt-btn pt-btn-primary">
+                Get to Know Ruby →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         05. UNDERSTANDING THE TECHNOLOGY
+    ======================================= -->
+
+    <section class="pt-technology-section">
+
+        <div class="pt-section-heading">
+            <span class="pt-section-eyebrow">BEHIND THE SYSTEM</span>
+
+            <h2 class="pt-section-title">
+                Technology With a <span>Purpose.</span>
+            </h2>
+
+            <p>
+                PCOS-Twin combines machine learning,
+                interactive visualization and explainable
+                insights in one research prototype.
+            </p>
+        </div>
+
+
+        <div class="pt-tech-grid">
+
+            <article class="pt-tech-card">
+                <span class="pt-tech-icon">✧</span>
+                <h3>Machine Learning</h3>
+                <p>
+                    A trained Random Forest model processes
+                    the submitted health indicators to
+                    generate an estimated risk output.
+                </p>
+            </article>
+
+            <article class="pt-tech-card">
+                <span class="pt-tech-icon">⌘</span>
+                <h3>Explainable Insights</h3>
+                <p>
+                    Explore the factors associated with
+                    the model's prediction and understand
+                    its output more clearly.
+                </p>
+            </article>
+
+            <article class="pt-tech-card">
+                <span class="pt-tech-icon">◇</span>
+                <h3>Interactive Digital Twin</h3>
+                <p>
+                    An interactive visual experience that
+                    makes exploring the platform more
+                    engaging and personal.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="pt-tech-link">
+            <a href="{{ url_for('main.model_info') }}">
+                Learn about the prediction model →
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         06. LEARNING AND RESOURCES
+    ======================================= -->
+
+    <section class="pt-resources-section">
+
+        <div class="pt-resources-copy">
+
+            <span class="pt-section-eyebrow">
+                KNOWLEDGE IS POWER
+            </span>
+
+            <h2>
+                Understand PCOS.<br>
+                <span>Understand Yourself.</span>
+            </h2>
+
+            <p>
+                Learn about PCOS, common symptoms,
+                health indicators and lifestyle topics
+                through accessible educational information.
+            </p>
+
+            
+<a href="https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome"
+   class="pt-btn pt-btn-primary"
+   target="_blank"
+   rel="noopener noreferrer">
+    Explore PCOS Resources →
+</a>
+
+
+        </div>
+
+
+        <div class="pt-resource-cards">
+
+            <article class="pt-resource-card">
+                <span>♡</span>
+                <div>
+                    <h3>PCOS Basics</h3>
+                    <p>Understand the condition and its key concepts.</p>
+                </div>
+            </article>
+
+            <article class="pt-resource-card">
+                <span>✧</span>
+                <div>
+                    <h3>Symptoms & Indicators</h3>
+                    <p>Explore common symptoms and health indicators.</p>
+                </div>
+            </article>
+
+            <article class="pt-resource-card">
+                <span>❀</span>
+                <div>
+                    <h3>Healthy Lifestyle</h3>
+                    <p>Discover general wellness and lifestyle information.</p>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         07. FINAL CALL TO ACTION
+    ======================================= -->
+
+    <section class="pt-bottom">
+
+        <div class="pt-bottom-decoration">♡</div>
+
+        <span class="pt-section-eyebrow">
+            YOUR JOURNEY STARTS HERE
+        </span>
+
+        <h2>
+            Your Health. Your Story.<br>
+            <span>Your Twin.</span>
+        </h2>
+
+        <p>
+            Take the first step towards understanding
+            your health indicators with PCOS-Twin.
+        </p>
+
+        <a href="{{ url_for('main.profile') }}"
+           class="pt-btn pt-btn-light">
+            Start Your Risk Check →
+        </a>
+
+    </section>
+
+
+    <!-- ======================================
+         08. FOOTER
+    ======================================= -->
+
+    <footer class="pt-footer">
+
+        <div class="pt-footer-main">
+
+            <div class="pt-footer-brand">
+
+                <a href="{{ url_for('main.dashboard') }}"
+                   class="pt-footer-logo">
+                    <span>❀</span>
+                    PCOS <b>TWIN</b>
+                </a>
+
+                <p>
+                    Your Health. Your Mirror. Your Twin.
+                    An interactive research prototype designed
+                    to make PCOS risk exploration more
+                    understandable and engaging.
+                </p>
+
+                <div class="pt-footer-social">
+                    <span>♡</span>
+                    <span>✧</span>
+                    <span>❀</span>
+                </div>
+
+            </div>
+
+
+            <div class="pt-footer-column">
+                <h3>Explore</h3>
+                <a href="{{ url_for('main.welcome') }}">Home</a>
+                <a href="{{ url_for('main.customize') }}">Create Your Twin</a>
+                <a href="{{ url_for('main.profile') }}">Risk Prediction</a>
+                <a href="{{ url_for('main.twin_lab') }}">What-if Lab</a>
+            </div>
+
+
+            <div class="pt-footer-column">
+                <h3>Your Journey</h3>
+                <a href="{{ url_for('main.wellness') }}">Health Tracker</a>
+                <a href="{{ url_for('main.history') }}">Prediction History</a>
+                <a href="{{ url_for('main.explain') }}">Insights</a>
+                <a href="{{ url_for('main.meet_ruby') }}">My Ruby</a>
+            </div>
+
+
+            <div class="pt-footer-column">
+                <h3>Information</h3>
+                <a href="{{ url_for('main.meet_ruby') }}">About PCOS-Twin</a>
+                <a href="{{ url_for('main.model_info') }}">Model Information</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#features">Platform Features</a>
+            </div>
+
+        </div>
+
+
+        <div class="pt-footer-bottom">
+
+            <p>
+                © {{ current_year if current_year is defined else 2026 }}
+                PCOS-Twin. All rights reserved.
+            </p>
+
+            <p>
+                Built as an educational research prototype.
+            </p>
+
+        </div>
+
+
+        <div class="pt-footer-disclaimer">
+            PCOS-Twin provides educational, model-based risk estimates.
+            It is not a diagnostic tool and does not replace
+            professional medical evaluation or advice.
+        </div>
+
+    </footer>
+
+</div>
+
+{% endblock %}

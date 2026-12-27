@@ -1,0 +1,382 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile · PCOS-Twin{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block body_class %}profile-page{% endblock %}
+
+{% block content %}
+
+<div class="profile-background">
+
+    <div class="petal petal-one">✿</div>
+    <div class="petal petal-two">❀</div>
+    <div class="petal petal-three">✿</div>
+    <div class="petal petal-four">♡</div>
+    <div class="petal petal-five">✧</div>
+
+    <div class="profile-shell">
+
+        <!-- PAGE TITLE -->
+        <div class="profile-title-area">
+            <div>
+                <span class="profile-eyebrow">YOUR PERSONAL SPACE</span>
+                <h1>My Twin <span>Profile</span></h1>
+                <p>A little space for you and your digital companion.</p>
+            </div>
+
+            <div class="welcome-pill">
+                <span class="online-dot"></span>
+                Your space, your rules
+            </div>
+        </div>
+
+        <!-- MAIN LAYOUT -->
+        <main class="profile-layout">
+
+            <!-- LEFT SIDEBAR -->
+            <aside class="profile-sidebar">
+
+                <div class="sidebar-heading">MY ACCOUNT</div>
+
+                <button class="sidebar-link active"
+                        data-panel="profile-panel">
+                    <span>♙</span> Profile
+                </button>
+
+                <a href="{{ url_for('main.customize') }}"
+                   class="sidebar-link">
+                    <span>✎</span> Edit Twin
+                </a>
+
+                <button class="sidebar-link"
+                        data-panel="account-panel">
+                    <span>♧</span> Account
+                </button>
+
+                <button class="sidebar-link"
+                        data-panel="privacy-panel">
+                    <span>♧</span> Privacy
+                </button>
+
+                <button class="sidebar-link"
+                        data-panel="notifications-panel">
+                    <span>♧</span> Notifications
+                </button>
+
+                <div class="sidebar-divider"></div>
+
+                <a href="{{ url_for('main.reset') }}"
+                   class="sidebar-link logout-link"
+                   onclick="return confirm('Reset your PCOS-Twin session?')">
+                    <span>↪</span> Reset Session
+                </a>
+
+                <div class="sidebar-mini-card">
+                    <span>♡</span>
+                    <p>Take care of yourself. Your journey matters.</p>
+                </div>
+
+            </aside>
+
+            <!-- CENTER CONTENT -->
+            <section class="profile-main">
+
+                <!-- PROFILE PANEL -->
+                <div class="profile-panel active" id="profile-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-eyebrow">YOUR DETAILS</span>
+                            <h2>Profile Information</h2>
+                            <p>Let Ruby know a little more about you.</p>
+                        </div>
+                        <span class="heading-decoration">✿</span>
+                    </div>
+
+                    <div class="profile-photo-area">
+
+                        <div class="profile-photo" id="profile-photo">
+                            <span id="photo-initial">U</span>
+                        </div>
+
+                        <div class="photo-actions">
+                            <strong>Your profile photo</strong>
+                            <small>Choose a picture that represents you.</small>
+
+                            <label class="upload-button">
+                                <input type="file"
+                                       id="photo-upload"
+                                       accept="image/*"
+                                       hidden>
+                                ↑ Upload Photo
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <form id="profile-form">
+
+                        <div class="profile-form-grid">
+
+                            <label class="profile-field">
+                                <span>Name</span>
+                                <input type="text"
+                                       id="user-name"
+                                       name="name"
+                                       value="{{ account.get('name', '')|e }}"
+                                       placeholder="Your name">
+                            </label>
+
+                            <label class="profile-field">
+                                <span>Email</span>
+                                <input type="email"
+                                       id="user-email"
+                                       name="email"
+                                       value="{{ account.get('email', '')|e }}"
+                                       readonly
+                                       placeholder="your@email.com">
+                            </label>
+
+                            <label class="profile-field">
+                                <span>Age</span>
+                                <input type="number"
+                                       id="user-age"
+                                       name="age"
+                                       value="{{ account.get('age', '')|e }}"
+                                       min="1"
+                                       max="100"
+                                       placeholder="Your age">
+                            </label>
+
+                            <label class="profile-field">
+                                <span>Height (cm)</span>
+                                <input type="number"
+                                       id="user-height"
+                                       name="height"
+                                       value="{{ account.get('height', '')|e }}"
+                                       min="50"
+                                       max="250"
+                                       placeholder="Height">
+                            </label>
+
+                            <label class="profile-field">
+                                <span>Weight (kg)</span>
+                                <input type="number"
+                                       id="user-weight"
+                                       name="weight"
+                                       value="{{ account.get('weight', '')|e }}"
+                                       min="1"
+                                       max="300"
+                                       step="0.1"
+                                       placeholder="Weight">
+                            </label>
+
+                            <label class="profile-field">
+                                <span>Location</span>
+                                <input type="text"
+                                       id="user-location"
+                                       name="location"
+                                       value="{{ account.get('location', '')|e }}"
+                                       placeholder="Your city">
+                            </label>
+
+                        </div>
+
+                        <button type="submit" class="save-profile-button">
+                            <span>♡</span> Save Changes
+                        </button>
+
+                    </form>
+
+                    <p class="profile-footnote">
+                        ✦ Your profile details are stored in this browser
+                        for this frontend version.
+                    </p>
+
+                </div>
+
+                <!-- ACCOUNT PANEL -->
+                <div class="profile-panel" id="account-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-eyebrow">ACCOUNT SETTINGS</span>
+                            <h2>Your Account</h2>
+                            <p>Manage your personal account information.</p>
+                        </div>
+                        <span class="heading-decoration">♡</span>
+                    </div>
+
+                    <div class="settings-card">
+                        <span class="settings-icon">♙</span>
+                        <div>
+                            <strong>Personal information</strong>
+                            <p>Update your name, email and personal details.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <span class="settings-icon">✧</span>
+                        <div>
+                            <strong>Your digital companion</strong>
+                            <p>Customize Ruby's appearance and style.</p>
+                            <a href="{{ url_for('main.customize') }}">
+                                Customize Ruby →
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- PRIVACY PANEL -->
+                <div class="profile-panel" id="privacy-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-eyebrow">YOUR DATA</span>
+                            <h2>Privacy & Safety</h2>
+                            <p>Understand how this prototype handles your information.</p>
+                        </div>
+                        <span class="heading-decoration">♡</span>
+                    </div>
+
+                    <div class="privacy-card">
+                        <span>🔒</span>
+                        <div>
+                            <strong>Profile information</strong>
+                            <p>
+                                Profile details entered on this page are
+                                stored locally in your browser.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="privacy-card">
+                        <span>✦</span>
+                        <div>
+                            <strong>Health assessment</strong>
+                            <p>
+                                Health assessment data is handled separately
+                                by the PCOS-Twin application.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="privacy-warning">
+                        This is an educational project prototype, not a
+                        production account or secure medical-record system.
+                    </p>
+
+                </div>
+
+                <!-- NOTIFICATIONS PANEL -->
+                <div class="profile-panel" id="notifications-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-eyebrow">STAY UPDATED</span>
+                            <h2>Notifications</h2>
+                            <p>Choose which reminders you would like to see.</p>
+                        </div>
+                        <span class="heading-decoration">✧</span>
+                    </div>
+
+                    <label class="notification-option">
+                        <span>
+                            <strong>Wellness reminders</strong>
+                            <small>Gentle reminders for your wellness routine.</small>
+                        </span>
+                        <input type="checkbox" id="wellness-notifications">
+                    </label>
+
+                    <label class="notification-option">
+                        <span>
+                            <strong>Prediction updates</strong>
+                            <small>Updates related to your assessment history.</small>
+                        </span>
+                        <input type="checkbox" id="prediction-notifications">
+                    </label>
+
+                    <button type="button"
+                            class="save-profile-button"
+                            id="save-notifications">
+                        Save Preferences ♡
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- RIGHT SIDE -->
+            <aside class="profile-right">
+
+                <!-- RUBY CARD -->
+                <div class="ruby-profile-card">
+
+                    <div class="ruby-card-heading">
+                        <div>
+                            <span class="panel-eyebrow">YOUR COMPANION</span>
+                            <h2>My Twin</h2>
+                        </div>
+                        <span class="ruby-heart">♡</span>
+                    </div>
+
+                    <div class="ruby-avatar-stage">
+
+                        <div class="ruby-glow"></div>
+
+                        {% set avatar_class = "avatar-profile" %}
+                        {% include "partials/ruby_avatar.html" %}
+
+                        <div class="ruby-sparkle sparkle-one">✧</div>
+                        <div class="ruby-sparkle sparkle-two">♡</div>
+
+                    </div>
+
+                    <div class="ruby-name">Ruby <span>✦</span></div>
+                    <p class="ruby-caption">Your digital companion</p>
+
+                    <a href="{{ url_for('main.customize') }}"
+                       class="edit-ruby-button">
+                        ✎ Edit Avatar
+                    </a>
+
+                </div>
+
+                <!-- LITTLE NOTE -->
+                <div class="ruby-note">
+                    <span>♡</span>
+                    <p>
+                        Stay consistent.<br>
+                        Your future self will thank you.
+                    </p>
+                    <span class="note-flower">❀</span>
+                </div>
+
+            </aside>
+
+        </main>
+
+        <footer class="profile-footer">
+            Made with <span>♥</span> for your journey · PCOS-Twin
+        </footer>
+
+    </div>
+
+    <div class="save-toast" id="save-toast">
+        <span>♡</span> Your changes have been saved!
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

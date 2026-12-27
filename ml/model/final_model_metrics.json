@@ -1,0 +1,137 @@
+{
+    "model": "Random Forest",
+    "target": "PCOS (Y/N)",
+    "total_patients": 541,
+    "training_patients_for_evaluation": 432,
+    "testing_patients_for_evaluation": 109,
+    "features": [
+        "Age (yrs)",
+        "Weight (Kg)",
+        "Height(Cm)",
+        "BMI",
+        "Blood Group",
+        "Pulse rate(bpm)",
+        "RR (breaths/min)",
+        "Hb(g/dl)",
+        "Cycle(R/I)",
+        "Cycle length(days)",
+        "Marraige Status (Yrs)",
+        "Pregnant(Y/N)",
+        "No. of aborptions",
+        "I beta-HCG(mIU/mL)",
+        "II beta-HCG(mIU/mL)",
+        "FSH(mIU/mL)",
+        "LH(mIU/mL)",
+        "FSH/LH",
+        "Hip(inch)",
+        "Waist(inch)",
+        "Waist:Hip Ratio",
+        "TSH (mIU/L)",
+        "AMH(ng/mL)",
+        "PRL(ng/mL)",
+        "Vit D3 (ng/mL)",
+        "PRG(ng/mL)",
+        "RBS(mg/dl)",
+        "Weight gain(Y/N)",
+        "hair growth(Y/N)",
+        "Skin darkening (Y/N)",
+        "Hair loss(Y/N)",
+        "Pimples(Y/N)",
+        "Fast food (Y/N)",
+        "Reg.Exercise(Y/N)",
+        "BP _Systolic (mmHg)",
+        "BP _Diastolic (mmHg)"
+    ],
+    "feature_count": 36,
+    "ultrasound_excluded": [
+        "Follicle No. (L)",
+        "Follicle No. (R)",
+        "Avg. F size (L) (mm)",
+        "Avg. F size (R) (mm)",
+        "Endometrium (mm)"
+    ],
+    "n_estimators": 300,
+    "class_weight": "balanced",
+    "random_state": 42,
+    "test_size": 0.2,
+    "test_metrics": {
+        "accuracy": 0.8532110091743119,
+        "balanced_accuracy": 0.8200152207001522,
+        "precision": 0.8125,
+        "recall": 0.7222222222222222,
+        "f1_score": 0.7647058823529411,
+        "roc_auc": 0.880517503805175
+    },
+    "confusion_matrix": [
+        [
+            67,
+            6
+        ],
+        [
+            10,
+            26
+        ]
+    ],
+    "top_features": [
+        {
+            "Feature": "Skin darkening (Y/N)",
+            "Importance": 0.08205543262108225
+        },
+        {
+            "Feature": "hair growth(Y/N)",
+            "Importance": 0.07443856750960633
+        },
+        {
+            "Feature": "Weight gain(Y/N)",
+            "Importance": 0.06593157987904
+        },
+        {
+            "Feature": "AMH(ng/mL)",
+            "Importance": 0.05937587866925638
+        },
+        {
+            "Feature": "Cycle length(days)",
+            "Importance": 0.04468034396300227
+        },
+        {
+            "Feature": "Fast food (Y/N)",
+            "Importance": 0.040917972867162575
+        },
+        {
+            "Feature": "Cycle(R/I)",
+            "Importance": 0.039176887274308875
+        },
+        {
+            "Feature": "I beta-HCG(mIU/mL)",
+            "Importance": 0.03259259769797704
+        },
+        {
+            "Feature": "PRL(ng/mL)",
+            "Importance": 0.032584638918814815
+        },
+        {
+            "Feature": "BMI",
+            "Importance": 0.031099856653180328
+        },
+        {
+            "Feature": "FSH/LH",
+            "Importance": 0.03094332014630431
+        },
+        {
+            "Feature": "FSH(mIU/mL)",
+            "Importance": 0.030858279668554988
+        },
+        {
+            "Feature": "Weight (Kg)",
+            "Importance": 0.030514967565049518
+        },
+        {
+            "Feature": "Age (yrs)",
+            "Importance": 0.029675541711373345
+        },
+        {
+            "Feature": "Waist:Hip Ratio",
+            "Importance": 0.029363602041788107
+        }
+    ]
+}

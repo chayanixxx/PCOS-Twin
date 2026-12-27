@@ -1,0 +1,597 @@
+.ruby-studio-page {
+    background: #fff9f7;
+}
+
+.ruby-studio-page .site-main {
+    width: 100%;
+}
+
+.ruby-studio-page .page-shell {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+.ruby-studio-page .studio {
+    width: min(96%, 1600px);
+    margin: 0 auto;
+    padding: 35px 0 65px;
+    color: #292126;
+}
+
+.studio-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.studio-heading .eyebrow,
+.eyebrow {
+    color: #9a5269;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.studio-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 48px);
+    margin: 7px 0;
+    font-weight: 500;
+}
+
+.studio-heading h1 span {
+    color: #8b0025;
+    font-style: italic;
+}
+
+.studio-heading p {
+    margin: 0;
+    color: #84747a;
+    font-size: 14px;
+}
+
+.studio-status {
+    border: 1px solid #efd9df;
+    background: #fff;
+    border-radius: 30px;
+    padding: 10px 15px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #8b0025;
+}
+
+.studio-status i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #58a77b;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.studio-layout {
+    display: grid;
+    grid-template-columns: 175px minmax(300px, 1fr) minmax(310px, 370px);
+    gap: 18px;
+    align-items: stretch;
+}
+
+/* LEFT SIDEBAR */
+
+.studio-sidebar,
+.options-panel {
+    background: rgba(255,255,255,.82);
+    border: 1px solid #f0e2e3;
+    border-radius: 23px;
+    padding: 22px 17px;
+    box-shadow: 0 12px 35px rgba(88, 35, 48, .045);
+}
+
+.panel-label {
+    color: #aa8992;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 0 20px 8px;
+}
+
+.category-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 0;
+    background: transparent;
+    padding: 13px 14px;
+    border-radius: 13px;
+    color: #776970;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: .2s ease;
+    margin-bottom: 5px;
+}
+
+.category-btn span {
+    width: 20px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.category-btn:hover {
+    background: #fff1f3;
+    color: #8b0025;
+}
+
+.category-btn.active {
+    background: #8b0025;
+    color: white;
+    box-shadow: 0 7px 17px rgba(139, 0, 37, .18);
+}
+
+.sidebar-note {
+    margin-top: 45px;
+    padding: 15px 12px;
+    border-radius: 15px;
+    background: #fff3f4;
+    color: #8b0025;
+}
+
+.sidebar-note span {
+    font-size: 20px;
+}
+
+.sidebar-note p {
+    margin: 7px 0 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #987b84;
+}
+
+/* CENTER 3D VIEWER */
+
+.avatar-stage {
+    min-height: 680px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 25px;
+    border: 1px solid #efdde1;
+    background:
+        radial-gradient(ellipse at 50% 44%, rgba(255,255,255,.95), transparent 45%),
+        linear-gradient(145deg, #f9e8e9, #f4dce1 65%, #f8e9e7);
+    box-shadow: 0 15px 40px rgba(88, 35, 48, .07);
+    transition: background .3s ease;
+}
+
+.avatar-stage::before,
+.avatar-stage::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(139,0,37,.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.avatar-stage::before {
+    width: 440px;
+    height: 440px;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+}
+
+.avatar-stage::after {
+    width: 510px;
+    height: 510px;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+}
+
+.stage-top {
+    position: absolute;
+    top: 22px;
+    left: 23px;
+    right: 23px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    color: #997984;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.live-dot {
+    color: #8b0025;
+}
+
+#ruby-viewer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    min-height: 600px;
+}
+
+#ruby-viewer canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    outline: none;
+}
+
+.model-loading,
+.model-error {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    color: #8b5264;
+    font-size: 13px;
+    text-align: center;
+    z-index: 4;
+}
+
+.model-loading p {
+    margin: 0;
+}
+
+.loading-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #f0cbd5;
+    border-top-color: #8b0025;
+    border-radius: 50%;
+    animation: ruby-spin .8s linear infinite;
+}
+
+@keyframes ruby-spin {
+    to { transform: rotate(360deg); }
+}
+
+.model-error {
+    color: #8b0025;
+    padding: 25px;
+}
+
+.model-error small {
+    color: #997984;
+}
+
+.stage-caption {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    max-width: 90%;
+    padding: 11px 18px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 40px;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 7px 20px rgba(80,30,45,.07);
+}
+
+.caption-heart {
+    font-size: 24px;
+    color: #8b0025;
+}
+
+.stage-caption strong,
+.stage-caption small {
+    display: block;
+}
+
+.stage-caption strong {
+    font-family: Georgia, serif;
+    font-size: 13px;
+}
+
+.stage-caption small {
+    color: #9a858c;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.stage-decoration {
+    position: absolute;
+    z-index: 2;
+    color: rgba(139,0,37,.35);
+    pointer-events: none;
+}
+
+.decoration-one {
+    top: 22%;
+    left: 12%;
+    font-size: 25px;
+}
+
+.decoration-two {
+    top: 36%;
+    right: 12%;
+    font-size: 28px;
+}
+
+/* RIGHT OPTIONS */
+
+.options-panel {
+    padding: 22px;
+}
+
+.options-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.options-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 500;
+    margin: 5px 0 0;
+}
+
+.edit-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff0f2;
+    color: #8b0025;
+}
+
+.option-group {
+    display: none;
+    animation: panel-in .25s ease;
+}
+
+.option-group.active {
+    display: block;
+}
+
+@keyframes panel-in {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.option-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 19px 0 12px;
+}
+
+.option-title strong {
+    font-size: 12px;
+}
+
+.option-title span {
+    color: #aa959c;
+    font-size: 10px;
+}
+
+.skin-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.skin-swatch {
+    width: 31px;
+    height: 31px;
+    padding: 0;
+    border-radius: 50%;
+    border: 3px solid white;
+    outline: 1px solid #eadadd;
+    background: var(--skin);
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.skin-swatch.selected {
+    outline: 2px solid #8b0025;
+    transform: scale(1.08);
+}
+
+.choice-grid {
+    display: grid;
+    gap: 8px;
+}
+
+.choice-grid.two {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.choice-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.choice-chip {
+    min-height: 39px;
+    border: 1px solid #f0e1e4;
+    border-radius: 11px;
+    background: #fffafa;
+    color: #76656d;
+    padding: 8px 7px;
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.choice-chip:hover {
+    border-color: #d6a5b2;
+    background: #fff2f4;
+}
+
+.choice-chip.selected {
+    color: #8b0025;
+    border-color: #a83a5c;
+    background: #fff0f3;
+    font-weight: 800;
+}
+
+/* MINI PREVIEW */
+
+.preview-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 13px;
+    border-radius: 15px;
+    background: #fff0f2;
+}
+
+.preview-avatar {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e9c2cc;
+    color: #8b0025;
+    font-size: 24px;
+}
+
+.preview-card strong {
+    font-family: Georgia, serif;
+    font-size: 13px;
+}
+
+.preview-card p {
+    margin: 4px 0 0;
+    font-size: 10px;
+    color: #a07e89;
+}
+
+.use-twin-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 13px;
+    border: 0;
+    border-radius: 13px;
+    padding: 15px 17px;
+    background: #8b0025;
+    color: white;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(139,0,37,.17);
+    transition: .2s ease;
+}
+
+.use-twin-btn:hover {
+    background: #69001d;
+    transform: translateY(-2px);
+}
+
+.use-twin-btn span {
+    font-size: 19px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .studio-layout {
+        grid-template-columns: 145px minmax(280px, 1fr);
+    }
+
+    .options-panel {
+        grid-column: 1 / -1;
+    }
+
+    .option-group.active {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 25px;
+    }
+
+    .options-heading,
+    .preview-card,
+    .use-twin-btn {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .ruby-studio-page .studio {
+        width: 94%;
+        padding-top: 25px;
+    }
+
+    .studio-heading {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .studio-status {
+        font-size: 8px;
+        white-space: nowrap;
+    }
+
+    .studio-heading p {
+        max-width: 250px;
+        line-height: 1.5;
+    }
+
+    .studio-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-sidebar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        padding: 12px;
+    }
+
+    .panel-label,
+    .sidebar-note {
+        display: none;
+    }
+
+    .category-btn {
+        justify-content: center;
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px 4px;
+        font-size: 10px;
+        margin: 0;
+    }
+
+    .avatar-stage {
+        min-height: 510px;
+    }
+
+    #ruby-viewer {
+        min-height: 480px;
+    }
+
+    .options-panel {
+        padding: 18px;
+    }
+
+    .option-group.active {
+        display: block;
+    }
+}

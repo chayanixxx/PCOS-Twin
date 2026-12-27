@@ -1,0 +1,23 @@
+<div
+    class="ruby-avatar {{ avatar_class|default('') }}"
+    data-hair="{{ (ruby|default({})).get('hair', 'long') }}"
+    data-outfit="{{ (ruby|default({})).get('outfit', 'lavender') }}"
+    data-makeup="{{ (ruby|default({})).get('makeup', 'natural') }}"
+    data-earrings="{{ (ruby|default({})).get('earrings', 'pearl') }}"
+    data-expression="{{ (ruby|default({})).get('expression', 'happy') }}"
+    data-hair-color="{{ (ruby|default({})).get('hairColor', '#38251f') }}"
+    data-skin="{{ (ruby|default({})).get('skin', '#f6d0b5') }}"
+    data-background="{{ (ruby|default({})).get('background', 'pink') }}"
+    data-pose="{{ (ruby|default({})).get('pose', 'normal') }}"
+    aria-label="Ruby 3D digital twin"
+>
+    <div class="ruby-loading">
+        <div class="ruby-spinner"></div>
+        <span>Loading Ruby...</span>
+    </div>
+    <div class="ruby-error" hidden>
+        <span>♡</span>
+        <p>Ruby couldn't load.</p>
+        <small>Check your 3D model file.</small>
+    </div>
+</div>

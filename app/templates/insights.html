@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Insights & History | PCOS TWIN{% endblock %}
+{% block content %}<section class="module-wrap"><div class="module-hero"><div><div class="module-kicker">Your health journey</div><h1>Insights & History</h1><p>Visualize your saved estimates and wellness activity. Charts describe your records; they do not diagnose or predict health outcomes.</p></div></div>
+<div class="module-grid">
+ <article class="module-card third"><h2>Assessments</h2><div class="module-stat">{{ predictions|length }}</div><p>Saved risk assessments</p></article>
+ <article class="module-card third"><h2>Wellness logs</h2><div class="module-stat">{{ wellness|length }}</div><p>Personal check-ins</p></article>
+ <article class="module-card third"><h2>Scenarios</h2><div class="module-stat">{{ scenarios|length }}</div><p>What-if explorations</p></article>
+ <article class="module-card"><h2>Risk trend</h2><canvas id="riskChart" height="210" aria-label="Risk estimate trend chart"></canvas></article>
+ <article class="module-card"><h2>Sleep trend</h2><canvas id="sleepChart" height="210" aria-label="Sleep log trend chart"></canvas></article>
+ <article class="module-card full"><h2>Prediction history</h2>{% if predictions %}<div style="overflow:auto"><table class="module-table"><tr><th>Date</th><th>Estimate</th><th>Category</th><th>Outcome label</th></tr>{% for p in predictions %}<tr><td>{{ p.created_at.strftime('%d %b %Y') if p.created_at else '—' }}</td><td>{{ '%.0f'|format(p.risk_probability) }}%</td><td>{{ p.risk_category }}</td><td>{{ p.prediction_label }}</td></tr>{% endfor %}</table></div>{% else %}<div class="module-empty">No saved predictions yet.</div>{% endif %}</article>
+</div></section>{% endblock %}
+{% block scripts %}
+<script>
+const riskData={{ predictions|reverse|map(attribute='risk_probability')|list|tojson }};
+const riskLabels={{ predictions|reverse|map(attribute='created_at')|list|tojson }};
+const sleepData={{ wellness|reverse|map(attribute='wellness_data')|list|tojson }};
+function drawLine(id,values,labels,max=100){const c=document.getElementById(id);if(!c)return;const ctx=c.getContext('2d'),w=c.width=c.clientWidth*2,h=c.height=210*2;ctx.scale(2,2);const width=c.clientWidth,height=210,p=28;ctx.clearRect(0,0,width,height);ctx.strokeStyle='#f0dce1';ctx.lineWidth=1;for(let i=0;i<=4;i++){let y=p+(height-p*2)*i/4;ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(width-p,y);ctx.stroke()}if(!values.length){ctx.fillStyle='#876d75';ctx.fillText('No data recorded yet',p,height/2);return}const nums=values.map(v=>Number(v)||0),step=(width-2*p)/Math.max(1,nums.length-1);ctx.strokeStyle='#a30c3d';ctx.lineWidth=2.5;ctx.beginPath();nums.forEach((v,i)=>{let x=p+i*step,y=height-p-(Math.min(max,Math.max(0,v))/max)*(height-2*p);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();nums.forEach((v,i)=>{let x=p+i*step,y=height-p-(Math.min(max,Math.max(0,v))/max)*(height-2*p);ctx.fillStyle='#a30c3d';ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill()})}
+drawLine('riskChart',riskData,riskLabels,100);
+drawLine('sleepChart',sleepData.map(x=>x.sleep).filter(x=>x!==undefined&&x!==''),[],12);
+window.addEventListener('resize',()=>{drawLine('riskChart',riskData,riskLabels,100);drawLine('sleepChart',sleepData.map(x=>x.sleep).filter(x=>x!==undefined&&x!==''),[],12)});
+</script>{% endblock %}

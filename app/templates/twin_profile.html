@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}My Ruby · PCOS-Twin{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <div class="eyebrow">MY DIGITAL TWIN</div>
+        <h1>This is <span>Ruby.</span></h1>
+        <p>Your visual Twin and the health state she's representing.</p>
+    </div>
+
+    <a class="secondary-button" href="{{ url_for('main.customize') }}">
+        Customize Ruby
+    </a>
+
+</div>
+
+<div class="ruby-profile-layout">
+
+    <section class="ruby-profile-stage glass-panel">
+
+        {% set ruby = {
+            "hair": ruby.hair|default("long"),
+            "outfit": ruby.outfit|default("lavender"),
+            "makeup": ruby.makeup|default("natural"),
+            "earrings": ruby.earrings|default("pearl"),
+            "expression": ruby.expression|default("happy")
+        } %}
+
+        {% set avatar_class = "avatar-profile" %}
+        {% include "partials/ruby_avatar.html" %}
+
+    </section>
+
+    <section class="ruby-profile-info glass-panel">
+
+        <div class="eyebrow">RUBY · DIGITAL TWIN</div>
+
+        <h2>Your companion.</h2>
+
+        <p>
+            Ruby combines a visual character with a persistent
+            health and wellness state.
+        </p>
+
+        <div class="tag-cloud">
+            <span>✦ ML prediction</span>
+            <span>◌ SHAP explanation</span>
+            <span>♡ What-if Twin</span>
+            <span>🌙 Wellness</span>
+            <span>◷ History</span>
+        </div>
+
+        <div class="notice-card">
+            <span>i</span>
+            <div>
+                <strong>What makes Ruby a Digital Twin?</strong>
+                <p>
+                    The avatar is the visual layer. Your health profile,
+                    prediction history, wellness state and customization
+                    together form the persistent Twin.
+                </p>
+            </div>
+        </div>
+
+        <div class="action-stack">
+
+            <a class="hero-button" href="{{ url_for('main.profile') }}">
+                Update health profile <span>→</span>
+            </a>
+
+            <a class="secondary-button" href="{{ url_for('main.wellness') }}">
+                Update today's wellness
+            </a>
+
+            <a class="secondary-button" href="{{ url_for('main.history') }}">
+                View Twin history
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

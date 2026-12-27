@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8B0025">
+
+    <title>{% block title %}PCOS TWIN | Your Health, Your Twin{% endblock %}</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Shared component styles -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules.css') }}">
+
+    <!-- Page-specific head content -->
+    {% block head %}{% endblock %}
+
+    <!-- Ruby avatar styles -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/ruby-3d.css') }}">
+
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+    <!-- Three.js import map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://esm.sh/three@0.160.0"
+        }
+    }
+    </script>
+
+
+    <!-- AMBIENT BACKGROUND -->
+    {% block ambient %}
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="ambient ambient-c"></div>
+    {% endblock %}
+
+
+    <!-- GLOBAL NAVBAR -->
+    {% block site_header %}
+
+    <header class="site-header">
+
+        <div class="topbar">
+
+            <!-- LOGO -->
+            <a href="{{ url_for('main.index') }}" class="brand">
+
+                <span class="brand-mark">❀</span>
+
+                <span class="brand-name">
+                    PCOS <span>TWIN</span>
+                </span>
+
+            </a>
+
+
+            <!-- DESKTOP NAVIGATION -->
+            <nav class="desktop-nav pcos-product-nav"
+                 aria-label="Main navigation">
+
+                <a href="{{ url_for('main.index') }}">Home</a>
+                <a href="{{ url_for('main.customize') }}">Create Twin</a>
+                <a href="{{ url_for('main.prediction') }}">Predict</a>
+                <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('main.tracker_page') }}">Tracker</a>
+                <a href="{{ url_for('main.insights') }}">Insights</a>
+                <a href="{{ url_for('main.learning') }}">Resources</a>
+                <a href="{{ url_for('main.twin_lab') }}">what if</a>
+
+            </nav>
+
+
+            <!-- ACCOUNT ACTION -->
+            {% if session.get('user_id') %}
+
+            <a href="{{ url_for('main.profile') }}" class="nav-cta">
+                <span class="nav-cta-icon">♡</span>
+                My Twin
+            </a>
+
+            {% else %}
+
+            <a href="{{ url_for('auth.login') }}" class="nav-cta">
+                <span class="nav-cta-icon">♧</span>
+                Get Started
+            </a>
+
+            {% endif %}
+
+
+            <!-- MOBILE MENU BUTTON -->
+            <button class="mobile-menu-button"
+                    id="mobileMenuButton"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu">
+
+                ☰
+
+            </button>
+
+        </div>
+
+
+        <!-- MOBILE NAVIGATION -->
+        <nav class="mobile-menu"
+             id="mobileMenu"
+             aria-label="Mobile navigation">
+
+            <a href="{{ url_for('main.index') }}">Home</a>
+            <a href="{{ url_for('main.customize') }}">Create Twin</a>
+            <a href="{{ url_for('main.prediction') }}">Predict</a>
+            
+            <a href="{{ url_for('main.tracker_page') }}">Tracker</a>
+            <a href="{{ url_for('main.insights') }}">Insights</a>
+            <a href="{{ url_for('main.learning') }}">Resources</a>
+            <a href="{{ url_for('main.reminders') }}">Reminders</a>
+            <a href="{{ url_for('main.report') }}">Report</a>
+            <a href="{{ url_for('main.settings') }}">Settings</a>
+            <a href="{{ url_for('main.privacy') }}">Privacy</a>
+            <a href="{{ url_for('main.profile') }}">My Profile</a>
+            <a href="{{ url_for('main.twin_lab') }}">what if</a>
+
+        </nav>
+
+    </header>
+
+    {% endblock %}
+
+
+    <!-- PAGE CONTENT -->
+    <main class="site-main {% block main_class %}{% endblock %}">
+
+        <div class="page-shell {% block shell_class %}{% endblock %}">
+
+            {% block content %}{% endblock %}
+
+        </div>
+
+    </main>
+
+
+    <!-- EXISTING APP JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+
+    <!-- MOBILE NAVIGATION SCRIPT -->
+    {% block navigation_script %}
+
+    <script>
+        const menuButton = document.getElementById("mobileMenuButton");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (menuButton && mobileMenu) {
+
+            menuButton.addEventListener("click", function () {
+
+                const isOpen = mobileMenu.classList.toggle("open");
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+                menuButton.textContent = isOpen ? "✕" : "☰";
+
+            });
+
+            mobileMenu.querySelectorAll("a").forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    mobileMenu.classList.remove("open");
+
+                    menuButton.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                    menuButton.textContent = "☰";
+
+                });
+
+            });
+
+        }
+    </script>
+
+    {% endblock %}
+
+
+    <!-- PAGE-SPECIFIC SCRIPTS -->
+    {% block scripts %}{% endblock %}
+
+
+    <!-- GLOBAL RUBY JAVASCRIPT -->
+    <script type="module"
+            src="{{ url_for('static', filename='js/ruby-global.js') }}">
+    </script>
+
+</body>
+</html>

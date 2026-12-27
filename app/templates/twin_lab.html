@@ -1,0 +1,933 @@
+{% extends "base.html" %}
+
+{% block title %}Twin Lab · PCOS-Twin{% endblock %}
+
+{% block head %}
+{{ super() }}
+<style>
+  /* =====================================================
+     TWIN LAB — CLEAN LIGHT GLASSMORPHIC + BURGUNDY THEME
+  ===================================================== */
+  .twin-lab-page {
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    padding: 2rem clamp(1.25rem, 3.5vw, 3.5rem) 4rem;
+    box-sizing: border-box;
+    background: radial-gradient(circle at 12% 10%, rgba(244, 214, 224, 0.55), transparent 45%),
+                radial-gradient(circle at 88% 85%, rgba(235, 224, 245, 0.45), transparent 45%),
+                #fdf9fa;
+  }
+
+  .tl-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .tl-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #75152f;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .tl-header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.1rem, 3.4vw, 3rem);
+    color: #26141b;
+    margin: 0 0 0.45rem;
+    line-height: 1.15;
+  }
+
+  .tl-header h1 span {
+    color: #75152f;
+    font-style: italic;
+  }
+
+  .tl-header p {
+    font-size: 1.05rem;
+    color: #634b53;
+    max-width: 60ch;
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .tl-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .tl-preset-btn {
+    border: 1px solid rgba(117, 21, 47, 0.18);
+    background: rgba(255, 255, 255, 0.8);
+    color: #4f1c2b;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+  }
+
+  .tl-preset-btn:hover {
+    background: #75152f;
+    color: #fff;
+    border-color: #75152f;
+    transform: translateY(-1px);
+  }
+
+  /* Layout */
+  .tl-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 1.05fr) minmax(320px, 0.95fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .tl-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tl-glass {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 26px;
+    padding: 2rem;
+    box-shadow: 0 18px 42px rgba(117, 21, 47, 0.07);
+  }
+
+  /* Controls */
+  .tl-card-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tl-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #75152f, #a32b4d);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    box-shadow: 0 8px 20px rgba(117, 21, 47, 0.2);
+  }
+
+  .tl-card-title h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    color: #26141b;
+  }
+
+  .tl-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(117, 21, 47, 0.08);
+    margin-bottom: 0.9rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .tl-option:hover {
+    border-color: rgba(117, 21, 47, 0.22);
+    transform: translateX(3px);
+  }
+
+  .tl-option strong {
+    display: block;
+    font-size: 1.02rem;
+    color: #26141b;
+  }
+
+  .tl-option small {
+    display: block;
+    font-size: 0.85rem;
+    color: #7d626b;
+    margin-top: 0.15rem;
+  }
+
+  .tl-seg {
+    display: inline-flex;
+    background: #f3eaed;
+    padding: 0.25rem;
+    border-radius: 999px;
+    gap: 0.2rem;
+  }
+
+  .tl-seg button {
+    border: none;
+    background: transparent;
+    color: #6b4e57;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tl-seg button.active {
+    background: #75152f;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(117, 21, 47, 0.25);
+  }
+
+  .tl-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .tl-run-btn {
+    flex: 1;
+    border: none;
+    background: linear-gradient(135deg, #6b122a, #962344);
+    color: #fff;
+    font-size: 1.02rem;
+    font-weight: 600;
+    padding: 0.95rem 1.5rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 12px 24px rgba(117, 21, 47, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tl-run-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(117, 21, 47, 0.28);
+  }
+
+  .tl-reset-btn {
+    border: 1.5px solid rgba(117, 21, 47, 0.22);
+    background: transparent;
+    color: #75152f;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.95rem 1.35rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .tl-reset-btn:hover {
+    background: rgba(117, 21, 47, 0.06);
+  }
+
+  .tl-note {
+    font-size: 0.86rem;
+    color: #7b626a;
+    line-height: 1.55;
+    margin: 1.25rem 0 0;
+  }
+
+  /* Result Card */
+  .tl-result {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tl-orb {
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(163, 43, 77, 0.16), transparent 70%);
+    pointer-events: none;
+    transition: background 0.4s ease;
+  }
+
+  .tl-avatar-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+    transition: transform 0.35s ease;
+  }
+
+  .tl-avatar-wrap.pulse {
+    transform: scale(1.04);
+  }
+
+  .tl-gauge-wrap {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    margin: 0.5rem auto 1rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(var(--gauge-color, #75152f) calc(var(--risk-pct, 0) * 1%), #f1e6e9 0);
+    transition: background 0.35s ease;
+    box-shadow: 0 10px 26px rgba(117, 21, 47, 0.1);
+  }
+
+  .tl-gauge-inner {
+    width: 138px;
+    height: 138px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tl-score {
+    font-size: 2.35rem;
+    font-weight: 800;
+    color: #26141b;
+    line-height: 1;
+  }
+
+  .tl-score-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #8c6d77;
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+  }
+
+  .tl-pill {
+    display: inline-block;
+    padding: 0.45rem 1.15rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    background: #f5eaed;
+    color: #75152f;
+    margin-bottom: 0.85rem;
+    transition: all 0.25s ease;
+  }
+
+  .tl-pill.low {
+    background: #e6f6ef;
+    color: #156d49;
+  }
+
+  .tl-pill.moderate {
+    background: #fff4e1;
+    color: #9e5c00;
+  }
+
+  .tl-pill.high {
+    background: #fde8ec;
+    color: #9c1a3a;
+  }
+
+  .tl-delta-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+    margin: 1rem 0 1.25rem;
+  }
+
+  .tl-mini-stat {
+    background: #faf5f6;
+    border: 1px solid rgba(117, 21, 47, 0.08);
+    border-radius: 14px;
+    padding: 0.7rem 0.5rem;
+  }
+
+  .tl-mini-stat small {
+    display: block;
+    font-size: 0.74rem;
+    color: #81656f;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .tl-mini-stat strong {
+    display: block;
+    font-size: 1.05rem;
+    color: #26141b;
+    margin-top: 0.15rem;
+  }
+
+  .tl-message {
+    font-size: 0.98rem;
+    color: #5d454d;
+    line-height: 1.6;
+    max-width: 44ch;
+    margin: 0 auto 1.25rem;
+  }
+
+  .tl-boundary {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    text-align: left;
+    padding: 0.95rem 1.1rem;
+    border-radius: 16px;
+    background: #faf3f5;
+    border: 1px solid rgba(117, 21, 47, 0.1);
+  }
+
+  .tl-boundary span {
+    color: #75152f;
+    font-size: 1rem;
+    margin-top: 0.1rem;
+  }
+
+  .tl-boundary strong {
+    font-size: 0.9rem;
+    color: #75152f;
+  }
+
+  .tl-boundary p {
+    font-size: 0.84rem;
+    color: #6b525a;
+    margin: 0.2rem 0 0;
+    line-height: 1.45;
+  }
+
+  /* 1. Dynamic Ruby Aura & Mood Line */
+  .tl-mood-line {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #75152f;
+    margin: -0.25rem auto 0.85rem;
+    min-height: 1.25rem;
+    transition: color 0.35s ease;
+  }
+
+  /* 2. Factor Impact Breakdown Bars */
+  .tl-impact-box {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(117, 21, 47, 0.1);
+    text-align: left;
+  }
+
+  .tl-impact-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #75152f;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .tl-impact-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 44px;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.84rem;
+    color: #4f3a41;
+  }
+
+  .tl-bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: #f1e6e9;
+    overflow: hidden;
+  }
+
+  .tl-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease, background 0.3s ease;
+  }
+
+  .tl-impact-val {
+    text-align: right;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+
+  /* 3. Live Scenario Comparison Timeline */
+  .tl-history-wrap {
+    margin-top: 1.75rem;
+  }
+
+  .tl-history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.9rem;
+  }
+
+  .tl-history-head h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #26141b;
+  }
+
+  .tl-clear-btn {
+    border: none;
+    background: transparent;
+    color: #75152f;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .tl-history-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .tl-history-empty {
+    font-size: 0.9rem;
+    color: #7d626b;
+    margin: 0;
+  }
+
+  .tl-run-card {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(117, 21, 47, 0.1);
+    border-radius: 16px;
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .tl-run-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .tl-run-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #75152f;
+    text-transform: uppercase;
+  }
+
+  .tl-run-score {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #26141b;
+  }
+
+  .tl-run-tags {
+    font-size: 0.78rem;
+    color: #6b525a;
+    line-height: 1.4;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="twin-lab-page">
+
+  <div class="tl-header">
+    <div>
+      <div class="tl-eyebrow">Digital Twin Lab</div>
+      <h1>What if Ruby <span>changed?</span></h1>
+      <p>
+        Experiment with supported model inputs in real time and watch how
+        Ruby's estimated scenario shifts.
+      </p>
+    </div>
+
+    <div class="tl-presets">
+      <button type="button" class="tl-preset-btn" data-preset="healthy">Healthy Shift</button>
+      <button type="button" class="tl-preset-btn" data-preset="balanced">Balanced</button>
+      <button type="button" class="tl-preset-btn" data-preset="higher">Higher Risk Test</button>
+    </div>
+  </div>
+
+  <div class="tl-grid">
+
+    <!-- LEFT: CONTROLS -->
+    <section class="tl-glass">
+      <div class="tl-card-title">
+        <div class="tl-icon">✦</div>
+        <div>
+          <div class="tl-eyebrow" style="margin:0;">Experiment</div>
+          <h2>Change Ruby's state</h2>
+        </div>
+      </div>
+
+<section class="tl-glass tl-history-wrap">
+    <div class="tl-history-head">
+      <div>
+        <div class="tl-eyebrow" style="margin:0;">Comparison Timeline</div>
+        <h3>Saved Scenario Runs</h3>
+      </div>
+      <button type="button" id="tl-clear-history" class="tl-clear-btn">Clear</button>
+    </div>
+    <div id="tl-history-list" class="tl-history-list">
+      <p class="tl-history-empty">Run a scenario above to compare Ruby's experiments side-by-side.</p>
+    </div>
+  </section>
+
+      {% for item in [
+          ("Regular exercise", "Reg.Exercise(Y/N)", "Active routine lowers estimated risk"),
+          ("Fast food", "Fast food (Y/N)", "Frequent intake may increase risk"),
+          ("Weight gain", "Weight gain(Y/N)", "Recent weight change indicator"),
+          ("Excess hair growth", "hair growth(Y/N)", "Hirsutism symptom marker")
+      ] %}
+      <div class="tl-option">
+        <div>
+          <strong>{{ item[0] }}</strong>
+          <small>{{ item[2] }}</small>
+        </div>
+
+        <div class="tl-seg" data-feature="{{ item[1] }}">
+          <button type="button" data-value="1">Yes</button>
+          <button type="button" data-value="0" class="active">No</button>
+        </div>
+      </div>
+      {% endfor %}
+
+      <div class="tl-actions">
+        <button id="run-scenario" type="button" class="tl-run-btn">
+          Run Twin Simulation →
+        </button>
+        <button id="reset-scenario" type="button" class="tl-reset-btn">
+          Reset
+        </button>
+      </div>
+
+      <p class="tl-note">
+        This simulation adjusts only supported model features. Sleep, water,
+        protein, fiber, fat, and yoga are tracked separately in your Wellness Tracker.
+      </p>
+    </section>
+
+    <!-- RIGHT: LIVE RESULT -->
+    <section class="tl-glass tl-result">
+      <div class="tl-orb" id="tl-orb"></div>
+
+      <div class="tl-avatar-wrap" id="tl-avatar-wrap">
+        {% set ruby = {
+            "hair": "long",
+            "outfit": "pink",
+            "makeup": "natural",
+            "earrings": "pearl",
+            "expression": "motivated"
+        } %}
+        {% set avatar_class = "avatar-lab" %}
+        {% include "partials/ruby_avatar.html" %}
+      </div>
+
+      <div class="tl-eyebrow">Scenario Estimate</div>
+
+      <div class="tl-gauge-wrap" id="tl-gauge" style="--risk-pct: 0; --gauge-color: #75152f;">
+        <div class="tl-gauge-inner">
+          <div id="scenario-risk" class="tl-score">—</div>
+          <div class="tl-score-label">Estimated</div>
+        </div>
+      </div>
+
+      <div id="scenario-category" class="tl-pill">
+        Waiting for a scenario
+      </div>
+<div id="tl-mood-line" class="tl-mood-line"></div>
+      <div class="tl-delta-row">
+        <div class="tl-mini-stat">
+          <small>Baseline</small>
+          <strong id="tl-baseline">38%</strong>
+        </div>
+        <div class="tl-mini-stat">
+          <small>Scenario</small>
+          <strong id="tl-current">—</strong>
+        </div>
+        <div class="tl-mini-stat">
+          <small>Change</small>
+          <strong id="tl-delta">—</strong>
+        </div>
+      </div>
+
+      <p id="scenario-message" class="tl-message">
+        Toggle one or more options on the left and click
+        <strong>Run Twin Simulation</strong> to see Ruby's updated estimate.
+      </p>
+
+<div class="tl-impact-box">
+        <div class="tl-impact-title">Factor Impact Breakdown</div>
+        <div id="tl-impact-list"></div>
+      </div>
+
+      <div class="tl-boundary">
+        <span>✦</span>
+        <div>
+          <strong>Important</strong>
+          <p>
+            A what-if result is an educational model scenario, not a guarantee
+            that changing a behavior will cause that outcome in real life.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(() => {
+  const BASELINE = 38;
+  const segments = [...document.querySelectorAll('.tl-seg')];
+  const runBtn = document.getElementById('run-scenario');
+  const resetBtn = document.getElementById('reset-scenario');
+  const riskEl = document.getElementById('scenario-risk');
+  const catEl = document.getElementById('scenario-category');
+  const msgEl = document.getElementById('scenario-message');
+  const gaugeEl = document.getElementById('tl-gauge');
+  const currentEl = document.getElementById('tl-current');
+  const deltaEl = document.getElementById('tl-delta');
+  const avatarWrap = document.getElementById('tl-avatar-wrap');
+
+  const state = {
+    'Reg.Exercise(Y/N)': 0,
+    'Fast food (Y/N)': 0,
+    'Weight gain(Y/N)': 0,
+    'hair growth(Y/N)': 0
+  };
+
+  const PRESETS = {
+    healthy:  { 'Reg.Exercise(Y/N)': 1, 'Fast food (Y/N)': 0, 'Weight gain(Y/N)': 0, 'hair growth(Y/N)': 0 },
+    balanced: { 'Reg.Exercise(Y/N)': 1, 'Fast food (Y/N)': 1, 'Weight gain(Y/N)': 0, 'hair growth(Y/N)': 0 },
+    higher:   { 'Reg.Exercise(Y/N)': 0, 'Fast food (Y/N)': 1, 'Weight gain(Y/N)': 1, 'hair growth(Y/N)': 1 }
+  };
+
+  function syncButtons() {
+    segments.forEach(seg => {
+      const feature = seg.dataset.feature;
+      const val = String(state[feature]);
+      seg.querySelectorAll('button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === val);
+      });
+    });
+  }
+
+  function calculateLocalRisk() {
+    let score = BASELINE;
+    score += state['Reg.Exercise(Y/N)'] === 1 ? -14 : 4;
+    score += state['Fast food (Y/N)'] === 1 ? 15 : -6;
+    score += state['Weight gain(Y/N)'] === 1 ? 18 : -5;
+    score += state['hair growth(Y/N)'] === 1 ? 20 : -4;
+    return Math.max(8, Math.min(94, Math.round(score)));
+  }
+
+
+
+  const orbEl = document.getElementById('tl-orb');
+  const moodEl = document.getElementById('tl-mood-line');
+  const impactListEl = document.getElementById('tl-impact-list');
+  const historyListEl = document.getElementById('tl-history-list');
+  const clearHistoryBtn = document.getElementById('tl-clear-history');
+  const runHistory = [];
+
+  const FACTOR_META = [
+    { key: 'Reg.Exercise(Y/N)', label: 'Regular Exercise', yes: -14, no: 4 },
+    { key: 'Fast food (Y/N)',   label: 'Fast Food',        yes: 15,  no: -6 },
+    { key: 'Weight gain(Y/N)',  label: 'Weight Gain',      yes: 18,  no: -5 },
+    { key: 'hair growth(Y/N)',  label: 'Hair Growth',      yes: 20,  no: -4 }
+  ];
+
+  function updateAuraAndMood(risk) {
+    if (risk < 35) {
+      orbEl.style.background = 'radial-gradient(circle, rgba(31,143,97,0.22), transparent 70%)';
+      moodEl.style.color = '#156d49';
+      moodEl.textContent = 'Ruby says: "This shift looks lighter and calmer!"';
+    } else if (risk >= 65) {
+      orbEl.style.background = 'radial-gradient(circle, rgba(156,26,58,0.24), transparent 70%)';
+      moodEl.style.color = '#9c1a3a';
+      moodEl.textContent = 'Ruby says: "Several risk markers are active here."';
+    } else {
+      orbEl.style.background = 'radial-gradient(circle, rgba(201,122,0,0.22), transparent 70%)';
+      moodEl.style.color = '#9e5c00';
+      moodEl.textContent = 'Ruby says: "A balanced scenario—try toggling exercise or fast food."';
+    }
+  }
+
+  function renderImpactBars() {
+    impactListEl.innerHTML = FACTOR_META.map(item => {
+      const val = state[item.key] === 1 ? item.yes : item.no;
+      const pct = Math.min(100, Math.abs(val) * 4.5);
+      const barColor = val < 0 ? '#1f8f61' : '#b23a5e';
+      const sign = val > 0 ? '+' : '';
+      return `
+        <div class="tl-impact-row">
+          <span>${item.label}</span>
+          <div class="tl-bar-track">
+            <div class="tl-bar-fill" style="width:${pct}%; background:${barColor};"></div>
+          </div>
+          <span class="tl-impact-val" style="color:${barColor};">${sign}${val}%</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function saveRunToTimeline(risk) {
+    const active = FACTOR_META
+      .filter(f => state[f.key] === 1)
+      .map(f => f.label);
+
+    runHistory.unshift({
+      id: runHistory.length + 1,
+      risk,
+      tags: active.length ? active.join(', ') : 'All set to No'
+    });
+
+    renderTimeline();
+  }
+
+  function renderTimeline() {
+    if (!runHistory.length) {
+      historyListEl.innerHTML = '<p class="tl-history-empty">Run a scenario above to compare Ruby\'s experiments side-by-side.</p>';
+      return;
+    }
+
+    historyListEl.innerHTML = runHistory.slice(0, 6).map(run => `
+      <div class="tl-run-card">
+        <div class="tl-run-top">
+          <span class="tl-run-badge">Run #${run.id}</span>
+          <span class="tl-run-score">${run.risk}%</span>
+        </div>
+        <div class="tl-run-tags">Active: ${run.tags}</div>
+      </div>
+    `).join('');
+  }
+
+  if (clearHistoryBtn) {
+    clearHistoryBtn.addEventListener('click', () => {
+      runHistory.length = 0;
+      renderTimeline();
+    });
+  }
+
+
+
+
+  function animateResult(targetRisk) {
+    avatarWrap.classList.add('pulse');
+    setTimeout(() => avatarWrap.classList.remove('pulse'), 350);
+
+    const isLow = targetRisk < 35;
+    const isHigh = targetRisk >= 65;
+    const category = isLow ? 'Lower Estimated Risk' : (isHigh ? 'Higher Estimated Risk' : 'Moderate Estimated Risk');
+    const color = isLow ? '#1f8f61' : (isHigh ? '#9c1a3a' : '#c97a00');
+
+    catEl.textContent = category;
+    catEl.className = 'tl-pill ' + (isLow ? 'low' : (isHigh ? 'high' : 'moderate'));
+    gaugeEl.style.setProperty('--gauge-color', color);
+
+    let start = 0;
+    const duration = 500;
+    const t0 = performance.now();
+
+    function step(now) {
+      const p = Math.min((now - t0) / duration, 1);
+      const val = Math.round(start + (targetRisk - start) * p);
+      riskEl.textContent = val + '%';
+      gaugeEl.style.setProperty('--risk-pct', val);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+
+    currentEl.textContent = targetRisk + '%';
+    const diff = targetRisk - BASELINE;
+    deltaEl.textContent = (diff > 0 ? '+' : '') + diff + '%';
+    deltaEl.style.color = diff < 0 ? '#156d49' : (diff > 0 ? '#9c1a3a' : '#26141b');
+
+    if (diff < 0) {
+      msgEl.textContent = `Ruby's simulated estimate dropped by ${Math.abs(diff)}% compared to the baseline scenario.`;
+    } else if (diff > 0) {
+      msgEl.textContent = `Ruby's simulated estimate rose by ${diff}% compared to the baseline scenario.`;
+    } else {
+      msgEl.textContent = `Ruby's simulated estimate matches the baseline scenario.`;
+    }
+    updateAuraAndMood(targetRisk);
+    renderImpactBars();
+    saveRunToTimeline(targetRisk);
+  }
+
+  segments.forEach(seg => {
+    const feature = seg.dataset.feature;
+    seg.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state[feature] = Number(btn.dataset.value);
+        syncButtons();
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      Object.assign(state, PRESETS[btn.dataset.preset]);
+      syncButtons();
+      animateResult(calculateLocalRisk());
+    });
+  });
+
+ const baselineEl = document.getElementById('tl-baseline');
+
+  async function runSimulation() {
+    runBtn.disabled = true;
+    const originalText = runBtn.textContent;
+    runBtn.textContent = 'Simulating...';
+
+    try {
+      const res = await fetch('/api/twin-simulate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state)
+      });
+
+      if (!res.ok) throw new Error('API error');
+      const data = await res.json();
+
+      if (typeof data.baseline === 'number') {
+        baselineEl.textContent = Math.round(data.baseline) + '%';
+      }
+      animateResult(Math.round(data.risk_probability));
+    } catch (err) {
+      console.warn('Falling back to local estimate:', err);
+      animateResult(calculateLocalRisk());
+    } finally {
+      runBtn.disabled = false;
+      runBtn.textContent = originalText;
+    }
+  }
+
+  runBtn.addEventListener('click', runSimulation);
+
+  resetBtn.addEventListener('click', () => {
+    Object.keys(state).forEach(k => state[k] = 0);
+    syncButtons();
+    riskEl.textContent = '—';
+    currentEl.textContent = '—';
+    deltaEl.textContent = '—';
+    deltaEl.style.color = '#26141b';
+    gaugeEl.style.setProperty('--risk-pct', 0);
+    catEl.textContent = 'Waiting for a scenario';
+    catEl.className = 'tl-pill';
+    msgEl.textContent = 'Toggle one or more options on the left and click Run Twin Simulation to see Ruby’s updated estimate.';
+  });
+
+  syncButtons();
+  renderImpactBars();
+})();
+</script>
+{% endblock %}

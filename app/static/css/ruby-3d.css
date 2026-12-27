@@ -1,0 +1,105 @@
+.ruby-avatar {
+    position: relative;
+    display: block;
+    width: 290px;
+    height: 420px;
+    min-width: 0;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.ruby-avatar canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.ruby-loading,
+.ruby-error {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    color: #8b0025;
+    font-size: 13px;
+    text-align: center;
+}
+
+.ruby-error[hidden] {
+    display: none;
+}
+
+.ruby-error > span {
+    font-size: 40px;
+}
+
+.ruby-error p {
+    margin: 0;
+}
+
+.ruby-error small {
+    color: #8e7880;
+}
+
+.ruby-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #f1d9df;
+    border-top-color: #8b0025;
+    border-radius: 50%;
+    animation: ruby-spin .8s linear infinite;
+}
+
+@keyframes ruby-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Page-specific sizing */
+
+.ruby-avatar.avatar-hero {
+    width: min(100%, 440px);
+    height: 540px;
+}
+
+.ruby-avatar.avatar-story {
+    width: 100%;
+    height: 440px;
+}
+
+.ruby-avatar.avatar-studio {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+}
+
+.ruby-avatar.avatar-lab {
+    width: 260px;
+    height: 350px;
+    margin: 0 auto;
+}
+
+.ruby-avatar.avatar-profile {
+    width: 100%;
+    height: 440px;
+}
+
+@media (max-width: 650px) {
+    .ruby-avatar.avatar-hero {
+        height: 420px;
+    }
+
+    .ruby-avatar.avatar-story,
+    .ruby-avatar.avatar-profile {
+        height: 350px;
+    }
+
+    .ruby-avatar.avatar-lab {
+        height: 300px;
+    }
+}

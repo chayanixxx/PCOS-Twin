@@ -1,0 +1,881 @@
+
+{% extends "base.html" %}
+{% block title %}Welcome Home | PCOS-Twin{% endblock %}
+
+{% block content %}
+<main class="login-page">
+
+    <!-- Animated decorations -->
+    <div class="floating-decor decor-one">♡</div>
+    <div class="floating-decor decor-two">✦</div>
+    <div class="floating-decor decor-three">♡</div>
+    <div class="floating-decor decor-four">✧</div>
+    <div class="floating-decor decor-five">୨୧</div>
+    <div class="floating-decor decor-six">♡</div>
+
+    <section class="login-container">
+
+        <!-- Illustration -->
+        <div class="login-art">
+
+            <div class="art-glow"></div>
+
+            <div class="welcome-note">
+                <span class="note-heart">♡</span>
+                <p>A little reminder...</p>
+                <h2>You deserve to feel good in your own skin.</h2>
+            </div>
+
+            <div class="login-illustration">
+                <div class="illustration-circle"></div>
+                <div class="login-character">🎀</div>
+                <div class="mini-heart heart-one">♥</div>
+                <div class="mini-heart heart-two">♡</div>
+                <div class="mini-heart heart-three">✦</div>
+            </div>
+
+            <div class="art-caption">
+                <span>♡</span> Your health journey, your pace.
+            </div>
+
+        </div>
+
+        <!-- Login form -->
+        <div class="login-content">
+
+            <div class="login-brand">
+                <span class="brand-flower">❀</span>
+                <span>PCOS <b>TWIN</b></span>
+            </div>
+
+            <div class="login-heading">
+                <span class="eyebrow">YOUR LITTLE SAFE SPACE</span>
+                <h1>Hello,<br>beautiful <span>♡</span></h1>
+                <p>Welcome back! Let's continue your health journey together.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="auth-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" class="login-form">
+
+                <div class="field-group">
+                    <label for="name">
+                        Your name <span class="optional">(new accounts)</span>
+                    </label>
+                    <div class="input-wrap">
+                        <span class="input-icon">♡</span>
+                        <input
+                            id="name"
+                            name="name"
+                            maxlength="100"
+                            autocomplete="name"
+                            placeholder="What should we call you?"
+                        >
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="email">Email address</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">✉</span>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            required
+                            autocomplete="email"
+                            placeholder="you@example.com"
+                        >
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="phone">
+                        Phone number <span class="optional">(optional)</span>
+                    </label>
+                    <div class="input-wrap">
+                        <span class="input-icon">♡</span>
+                        <input
+                            id="phone"
+                            name="phone"
+                            maxlength="30"
+                            autocomplete="tel"
+                            placeholder="Your phone number"
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button">
+                    <span>Send me a verification code</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </form>
+
+            <div class="login-divider">
+                <span></span>
+                <p>made with love</p>
+                <span></span>
+            </div>
+
+            <p class="login-footer">
+                Your journey matters. Take it one day at a time.
+                <span>♡</span>
+            </p>
+
+        </div>
+    </section>
+
+    <div class="page-bottom">
+        A healthier you starts with understanding. ✿
+    </div>
+
+</main>
+
+<style>
+/* =========================================
+   PCOS TWIN — FULL SCREEN LOGIN
+========================================= */
+
+.login-page {
+    --wine: #970b36;
+    --rose: #c34c70;
+    --pink: #f8dce4;
+    --blush: #fff5f6;
+    --ink: #49313a;
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100vw !important;
+    max-width: none !important;
+    height: calc(100svh - 76px);
+    min-height: 0;
+
+    margin-left: calc(50% - 50vw) !important;
+    padding: 15px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 10% 15%, #f9dce5 0, transparent 35%),
+        radial-gradient(ellipse at 90% 85%, #f5d7e0 0, transparent 35%),
+        #fff8f8;
+
+    font-family: inherit;
+    color: var(--ink);
+}
+
+.login-page *,
+.login-page *::before,
+.login-page *::after {
+    box-sizing: border-box;
+}
+
+/* Animated background */
+
+.login-page::before,
+.login-page::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: backgroundFloat 9s ease-in-out infinite alternate;
+}
+
+.login-page::before {
+    background: #d77b9830;
+    top: -120px;
+    left: -100px;
+}
+
+.login-page::after {
+    background: #970b3620;
+    bottom: -130px;
+    right: -100px;
+    animation-delay: -4s;
+}
+
+@keyframes backgroundFloat {
+    from { transform: translate(0,0) scale(.9); }
+    to { transform: translate(45px,35px) scale(1.2); }
+}
+
+/* Floating decorations */
+
+.floating-decor {
+    position: absolute;
+    z-index: 0;
+    color: #d77b98;
+    opacity: .55;
+    pointer-events: none;
+    animation: floatAround 5s ease-in-out infinite;
+}
+
+.decor-one { top: 12%; left: 9%; font-size: 40px; }
+.decor-two { top: 18%; right: 12%; font-size: 32px; animation-delay: 1s; }
+.decor-three { bottom: 18%; left: 14%; font-size: 35px; animation-delay: 2s; }
+.decor-four { bottom: 25%; right: 9%; font-size: 38px; animation-delay: .7s; }
+.decor-five { top: 50%; left: 4%; font-size: 32px; animation-delay: 1.5s; }
+.decor-six { top: 65%; right: 5%; font-size: 30px; animation-delay: 2.5s; }
+
+@keyframes floatAround {
+    0%,100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-19px) rotate(9deg); }
+}
+
+/* =========================================
+   MAIN CARD — RESPONSIVE SIZE
+========================================= */
+
+.login-container {
+    position: relative;
+    z-index: 2;
+
+    width: min(1160px, 96vw);
+
+    /* Automatically fits available browser height */
+    height: min(650px, calc(100svh - 125px));
+    min-height: 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.68);
+
+    backdrop-filter: blur(25px) saturate(140%);
+    -webkit-backdrop-filter: blur(25px) saturate(140%);
+
+    box-shadow:
+        0 25px 80px rgba(117,29,57,.12),
+        inset 0 1px 0 white;
+
+    animation: cardAppear .8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   LEFT ILLUSTRATION
+========================================= */
+
+.login-art {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(249,225,232,.7),
+        rgba(255,241,243,.65) 55%,
+        rgba(245,214,224,.7)
+    );
+
+    overflow: hidden;
+}
+
+.art-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: #eeb8c9;
+    filter: blur(65px);
+    opacity: .6;
+    animation: glowPulse 5s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%,100% { transform: scale(.9); opacity: .4; }
+    50% { transform: scale(1.15); opacity: .7; }
+}
+
+/* Reminder note */
+
+.welcome-note {
+    position: absolute;
+    z-index: 3;
+    top: 28px;
+    left: 28px;
+
+    width: 205px;
+    padding: 15px;
+
+    border: 1px solid white;
+    border-radius: 17px;
+
+    background: rgba(255,255,255,.75);
+    box-shadow: 0 10px 25px #9b345018;
+
+    transform: rotate(-5deg);
+    animation: noteFloat 4s ease-in-out infinite;
+}
+
+@keyframes noteFloat {
+    0%,100% { transform: rotate(-5deg) translateY(0); }
+    50% { transform: rotate(-3deg) translateY(-7px); }
+}
+
+.note-heart { color: var(--wine); font-size: 23px; }
+
+.welcome-note p {
+    margin: 5px 0;
+    color: var(--rose);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.welcome-note h2 {
+    margin: 0;
+    color: #713044;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+/* Illustration */
+
+.login-illustration {
+    position: relative;
+    z-index: 1;
+    width: 310px;
+    height: 360px;
+    max-width: 100%;
+    display: grid;
+    place-items: center;
+}
+
+.illustration-circle {
+    position: absolute;
+    width: min(290px, 90%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f5bfd0, #e9a9bd);
+    box-shadow: inset 0 0 40px #fff8;
+    animation: circleFloat 6s ease-in-out infinite;
+}
+
+@keyframes circleFloat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.045); }
+}
+
+.login-character {
+    position: relative;
+    z-index: 2;
+    font-size: 145px;
+    filter: drop-shadow(0 15px 10px #a63c6025);
+    animation: characterBounce 3.5s ease-in-out infinite;
+}
+
+@keyframes characterBounce {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-13px) rotate(3deg); }
+}
+
+.mini-heart {
+    position: absolute;
+    z-index: 3;
+    color: var(--wine);
+    font-size: 25px;
+    animation: heartBeat 2s infinite;
+}
+
+.heart-one { top: 55px; right: 20px; }
+.heart-two { bottom: 75px; left: 15px; animation-delay: .5s; }
+.heart-three { top: 125px; left: 5px; animation-delay: 1s; }
+
+@keyframes heartBeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+.art-caption {
+    position: absolute;
+    bottom: 22px;
+    right: 22px;
+    padding: 11px 16px;
+
+    border: 1px solid white;
+    border-radius: 30px;
+
+    background: #ffffffc9;
+    color: #7b4558;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+}
+
+/* =========================================
+   RIGHT LOGIN FORM
+========================================= */
+
+.login-content {
+    min-width: 0;
+    min-height: 0;
+
+    padding: 24px clamp(30px, 4vw, 60px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Brand */
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 20px;
+
+    color: #33242a;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: -1px;
+}
+
+.login-brand b { color: var(--wine); }
+
+.brand-flower {
+    color: var(--wine);
+    font-size: 30px;
+    animation: flowerSpin 15s linear infinite;
+}
+
+@keyframes flowerSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Heading */
+
+.eyebrow {
+    color: var(--rose);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.login-heading h1 {
+    margin: 9px 0;
+
+    color: #39252d;
+    font-family: Georgia, serif;
+
+    font-size: clamp(44px, 4.5vw, 60px);
+    line-height: 1.03;
+    letter-spacing: -2px;
+}
+
+.login-heading h1 span { color: var(--wine); }
+
+.login-heading p {
+    max-width: 390px;
+    margin: 0 0 17px;
+
+    color: #8a747b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+.login-form {
+    display: grid;
+    gap: 12px;
+}
+
+.field-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #593d47;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.optional {
+    color: #a58b94;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 47px;
+    padding: 0 14px;
+
+    border: 1px solid #f0d9e0;
+    border-radius: 13px;
+
+    background: rgba(255,255,255,.75);
+    transition: .25s ease;
+}
+
+.input-wrap:focus-within {
+    border-color: #28040e;
+    background: white;
+    box-shadow: 0 0 0 4px #f9e7ec;
+    transform: translateY(-2px);
+}
+
+.input-icon { color: #0a0708; font-size: 19px; }
+
+.input-wrap input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 0;
+
+    border: 0;
+    outline: none;
+    background: transparent;
+
+    color: #49313a;
+    font-size: 15px;
+    box-shadow: none !important;
+}
+
+.input-wrap input::placeholder { color: #45202e; }
+
+/* Submit */
+
+.login-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 49px;
+    margin-top: 5px;
+    padding: 12px 18px;
+
+    border: 0;
+    border-radius: 13px;
+
+    background: linear-gradient(110deg, #8f092e, #b52350);
+
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow: 0 9px 22px #8f092e25;
+    transition: .25s ease;
+}
+
+.login-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 25px #8f092e38;
+}
+
+.button-arrow {
+    font-size: 21px;
+    transition: transform .2s;
+}
+
+.login-button:hover .button-arrow {
+    transform: translateX(5px);
+}
+
+/* Footer */
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 15px 0 8px;
+}
+
+.login-divider span {
+    height: 1px;
+    flex: 1;
+    background: #f0dce2;
+}
+
+.login-divider p {
+    margin: 0;
+    color: #b18d9a;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-style: italic;
+}
+
+.login-footer {
+    margin: 0;
+    color: #a48c94;
+    text-align: center;
+    font-size: 11px;
+}
+
+.login-footer span { color: var(--wine); }
+
+/* Messages */
+
+.auth-message {
+    padding: 9px 12px;
+    margin: 0 0 9px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.auth-message.error {
+    background: #ffe9ed;
+    color: #9a173d;
+}
+
+.auth-message.success {
+    background: #e8f7ed;
+    color: #27633b;
+}
+
+.page-bottom {
+    margin-top: 9px;
+    color: #a17b89;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-style: italic;
+}
+
+/* =========================================
+   SHORT LAPTOP SCREENS
+========================================= */
+
+@media (max-height: 760px) and (min-width: 761px) {
+
+    .login-page {
+        padding: 8px 20px;
+    }
+
+    .login-container {
+        height: calc(100svh - 105px);
+        max-height: 620px;
+    }
+
+    .login-art {
+        padding: 15px;
+    }
+
+    .login-content {
+        padding: 15px 40px;
+    }
+
+    .login-brand {
+        margin-bottom: 12px;
+        font-size: 25px;
+    }
+
+    .login-heading h1 {
+        font-size: 44px;
+        margin: 5px 0;
+    }
+
+    .login-heading p {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .login-form {
+        gap: 8px;
+    }
+
+    .field-group label {
+        margin-bottom: 4px;
+        font-size: 13px;
+    }
+
+    .input-wrap {
+        min-height: 40px;
+    }
+
+    .input-wrap input {
+        padding: 8px 0;
+    }
+
+    .login-button {
+        min-height: 43px;
+        padding: 9px 15px;
+    }
+
+    .login-divider {
+        margin-top: 10px;
+    }
+
+    .login-illustration {
+        height: 300px;
+    }
+
+    .illustration-circle {
+        width: 240px;
+    }
+
+    .login-character {
+        font-size: 120px;
+    }
+
+    .welcome-note {
+        top: 17px;
+        left: 17px;
+        width: 180px;
+        padding: 12px;
+    }
+
+    .welcome-note h2 {
+        font-size: 15px;
+    }
+
+    .art-caption {
+        bottom: 13px;
+        right: 13px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+
+    .login-page {
+        width: 100vw !important;
+        height: auto;
+        min-height: calc(100svh - 70px);
+        padding: 18px 12px;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .login-container {
+        width: min(100%, 490px);
+        height: auto;
+        min-height: 0;
+        grid-template-columns: 1fr;
+    }
+
+    .login-art {
+        min-height: 210px;
+        padding: 12px;
+    }
+
+    .welcome-note {
+        top: 13px;
+        left: 13px;
+        width: 155px;
+        padding: 11px;
+    }
+
+    .welcome-note h2 { font-size: 14px; }
+
+    .login-illustration {
+        width: 220px;
+        height: 205px;
+    }
+
+    .illustration-circle {
+        width: 175px;
+    }
+
+    .login-character {
+        font-size: 95px;
+    }
+
+    .art-caption {
+        bottom: 10px;
+        right: 10px;
+        font-size: 10px;
+    }
+
+    .login-content {
+        padding: 25px 23px;
+    }
+
+    .login-brand {
+        margin-bottom: 17px;
+        font-size: 25px;
+    }
+
+    .login-heading h1 {
+        font-size: 46px;
+    }
+
+    .login-heading p {
+        font-size: 14px;
+    }
+
+    .login-form {
+        gap: 11px;
+    }
+
+    .input-wrap {
+        min-height: 45px;
+    }
+
+    .page-bottom {
+        font-size: 10px;
+    }
+}
+
+/* Very short mobile screens */
+
+@media (max-height: 620px) and (max-width: 760px) {
+    .login-page {
+        height: auto;
+        min-height: 100svh;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+{% endblock %}

@@ -1,0 +1,370 @@
+.prediction-page .site-main {
+    padding-top: 45px;
+    padding-bottom: 80px;
+}
+
+.prediction-container {
+    max-width: 1050px;
+    margin: 0 auto;
+    color: #242024;
+}
+
+.prediction-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.prediction-heading .eyebrow,
+.prediction-container .eyebrow {
+    color: #8B0025;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.prediction-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 49px);
+    margin: 12px 0;
+}
+
+.prediction-heading h1 span {
+    color: #8B0025;
+}
+
+.prediction-heading p {
+    color: #75676c;
+    line-height: 1.7;
+}
+
+.assessment-tag {
+    background: #f5dde1;
+    color: #8B0025;
+    padding: 12px 17px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.wizard-progress {
+    background: #fff;
+    padding: 23px;
+    border: 1px solid #f0e2e5;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    color: #8B0025;
+    margin-bottom: 12px;
+}
+
+.progress-track {
+    height: 7px;
+    background: #f4e8eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 20%;
+    background: #8B0025;
+    border-radius: 20px;
+    transition: width .3s ease;
+}
+
+.step-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 15px;
+    color: #a89ba0;
+    font-size: 11px;
+}
+
+.step-labels .current {
+    color: #8B0025;
+    font-weight: 800;
+}
+
+.prediction-step {
+    display: none;
+    background: rgba(255,255,255,.94);
+    border: 1px solid #f0e2e5;
+    border-radius: 22px;
+    padding: clamp(20px, 4vw, 38px);
+    box-shadow: 0 15px 45px rgba(80,20,40,.045);
+}
+
+.prediction-step.active {
+    display: block;
+    animation: predictionFade .3s ease;
+}
+
+@keyframes predictionFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.step-heading {
+    display: flex;
+    gap: 17px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.step-heading > span {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #f8e7eb;
+    color: #8B0025;
+    border-radius: 15px;
+    font-weight: 900;
+}
+
+.step-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 0 0 6px;
+}
+
+.step-heading p {
+    color: #81747a;
+    font-size: 13px;
+    margin: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #41363b;
+}
+
+.form-field b {
+    color: #a20d36;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #eadde0;
+    border-radius: 11px;
+    background: #fffafa;
+    color: #30272b;
+    outline: none;
+    font: inherit;
+    font-weight: 500;
+    box-sizing: border-box;
+    transition: border .2s, box-shadow .2s;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color: #8B0025;
+    box-shadow: 0 0 0 3px rgba(139,0,37,.08);
+}
+
+.calculated-field {
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: 11px;
+    background: #f8edf0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.calculated-field strong {
+    color: #8B0025;
+    font-size: 19px;
+}
+
+.calculated-field small {
+    color: #8d7b82;
+    font-size: 10px;
+}
+
+.privacy-note {
+    display: flex;
+    gap: 15px;
+    background: #fff5f6;
+    border: 1px solid #f2dce2;
+    padding: 18px;
+    border-radius: 14px;
+    margin-top: 25px;
+}
+
+.privacy-note > span {
+    color: #8B0025;
+    font-size: 22px;
+}
+
+.privacy-note strong {
+    color: #8B0025;
+    font-size: 13px;
+}
+
+.privacy-note p {
+    margin: 6px 0 0;
+    color: #796b71;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.review-panel {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    background: #fffafa;
+    border: 1px solid #f0e2e5;
+}
+
+.review-panel h3 {
+    margin-top: 0;
+    font-family: 'Playfair Display', serif;
+}
+
+.review-panel p {
+    color: #82747a;
+    font-size: 13px;
+}
+
+#review-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 10px;
+}
+
+.review-item {
+    background: #f8edf0;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.review-item span {
+    display: block;
+    color: #897a80;
+    margin-bottom: 5px;
+}
+
+.review-item strong {
+    color: #8B0025;
+    overflow-wrap: anywhere;
+}
+
+.wizard-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.wizard-buttons button {
+    border: 0;
+    border-radius: 12px;
+    padding: 14px 25px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.back-button {
+    background: #f5e9ec;
+    color: #8B0025;
+}
+
+.next-button {
+    background: #8B0025;
+    color: white;
+    box-shadow: 0 7px 18px rgba(139,0,37,.15);
+}
+
+.next-button:hover {
+    background: #6f001e;
+}
+
+.wizard-buttons button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+#step-counter {
+    color: #88777e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.wizard-error {
+    margin-top: 15px;
+    padding: 13px 16px;
+    background: #fff0f0;
+    color: #a00025;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.medical-note {
+    margin-top: 25px;
+    text-align: center;
+    color: #8a7c82;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media(max-width:650px) {
+    .prediction-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .step-labels {
+        font-size: 9px;
+    }
+
+    .wizard-buttons {
+        flex-wrap: wrap;
+    }
+
+    #step-counter {
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+
+    .wizard-buttons button {
+        flex: 1;
+        padding: 13px 10px;
+    }
+
+    #review-summary {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}My Health Tracker | PCOS TWIN{% endblock %}
+{% block content %}
+<section class="module-wrap">
+ <div class="module-hero"><div><div class="module-kicker">Your everyday health journal</div><h1>My Health Tracker</h1><p>Track your menstrual cycle, symptoms, mood and daily wellbeing in one private place.</p></div><span style="font-size:3rem">♡</span></div>
+ <div class="module-grid">
+  <article class="module-card full">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Menstrual cycle calendar</h2><div><button class="module-btn secondary" id="prevMonth" type="button">←</button> <strong id="monthLabel"></strong> <button class="module-btn secondary" id="nextMonth" type="button">→</button></div></div>
+   <div class="calendar-grid" id="cycleCalendar" aria-label="Menstrual cycle calendar"></div>
+   <div class="calendar-legend"><span>● Period</span><span>● Symptom</span><span>● Predicted</span></div>
+   <form id="cycleForm" class="module-form" style="margin-top:16px"><label>Date<input type="date" name="date" required></label><label>Entry type<select name="type"><option value="period">Period</option><option value="symptom">Symptom day</option><option value="predicted">Predicted period</option></select></label><label style="grid-column:1/-1">Notes<input name="notes" maxlength="500" placeholder="Optional note"></label><div style="grid-column:1/-1"><button class="module-btn">Save calendar entry</button><span id="cycleStatus" role="status"></span></div></form>
+  </article>
+  <article class="module-card"><h2>Daily health log</h2><form id="trackerForm" class="module-form">
+   <label>Date<input name="date" type="date" required></label><label>Mood<select name="mood"><option>Happy</option><option>Calm</option><option>Low</option><option>Anxious</option><option>Irritable</option></select></label>
+   <label>Symptoms<input name="symptoms" placeholder="e.g. cramps, acne, fatigue"></label><label>Energy<select name="energy"><option>Moderate</option><option>High</option><option>Low</option></select></label>
+   <label>Sleep (hours)<input name="sleep" type="number" min="0" max="24" step=".5"></label><label>Notes<input name="notes" placeholder="Optional notes"></label>
+   <div style="grid-column:1/-1"><button class="module-btn">Save entry</button><span id="trackerStatus" role="status"></span></div>
+  </form></article>
+  <article class="module-card"><h2>Recent entries</h2>{% if entries %}<div style="max-height:330px;overflow:auto"><table class="module-table"><tr><th>Date</th><th>Mood</th><th>Symptoms</th></tr>{% for e in entries %}<tr><td>{{ e.wellness_data.get('date','—') }}</td><td>{{ e.wellness_data.get('mood','—') }}</td><td>{{ e.wellness_data.get('symptoms','—') }}</td></tr>{% endfor %}</table></div>{% else %}<div class="module-empty">Your saved health entries will appear here.</div>{% endif %}</article>
+ </div>
+</section>
+{% endblock %}
+{% block head %}{{ super() }}<style>
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:18px}.calendar-cell{min-height:54px;border:1px solid #f0dce1;border-radius:12px;background:#fff8f9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#633344}.calendar-cell.head{min-height:30px;background:transparent;border:0;font-weight:800}.calendar-cell.today{outline:2px solid #8b0025}.calendar-cell.period{background:#f9cbd5}.calendar-cell.symptom{background:#ffe8bd}.calendar-cell.predicted{background:#f4d9ed}.calendar-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:#76515e;margin-top:12px}.calendar-legend span:nth-child(1){color:#a20c3a}.calendar-legend span:nth-child(2){color:#b77912}.calendar-legend span:nth-child(3){color:#98528a}@media(max-width:600px){.calendar-cell{min-height:40px;font-size:.8rem}}
+</style>{% endblock %}
+{% block scripts %}
+<script>
+(()=>{const cal=document.getElementById('cycleCalendar');if(!cal)return;let current=new Date();current.setDate(1);let records=[];
+const pad=n=>String(n).padStart(2,'0');const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+async function load(){try{let r=await fetch('{{ url_for("main.cycle_api") }}');let j=await r.json();records=j.entries||[]}catch(e){records=[]}render()}
+function render(){cal.innerHTML='';['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(x=>{let c=document.createElement('div');c.className='calendar-cell head';c.textContent=x;cal.append(c)});
+document.getElementById('monthLabel').textContent=current.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+let first=new Date(current.getFullYear(),current.getMonth(),1).getDay(),days=new Date(current.getFullYear(),current.getMonth()+1,0).getDate();
+for(let i=0;i<first;i++){let c=document.createElement('div');cal.append(c)}
+for(let day=1;day<=days;day++){let d=new Date(current.getFullYear(),current.getMonth(),day),key=iso(d),entry=records.find(x=>x.date===key);let c=document.createElement('div');c.className='calendar-cell'+(entry?' '+entry.type:'')+(key===iso(new Date())?' today':'');let n=document.createElement('strong');n.textContent=day;c.append(n);if(entry){let s=document.createElement('small');s.textContent=entry.type==='period'?'● Period':entry.type==='symptom'?'● Symptom':'● Predicted';c.append(s)}cal.append(c)}}
+document.getElementById('prevMonth').onclick=()=>{current.setMonth(current.getMonth()-1);render()};document.getElementById('nextMonth').onclick=()=>{current.setMonth(current.getMonth()+1);render()};
+document.getElementById('cycleForm').addEventListener('submit',async e=>{e.preventDefault();let s=document.getElementById('cycleStatus');try{let r=await fetch('{{ url_for("main.cycle_api") }}',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});let j=await r.json();s.textContent=j.success?'Calendar entry saved.':(j.error||'Could not save.');if(j.success){e.target.reset();await load()}}catch(_){s.textContent='Network error.'}});
+document.getElementById('trackerForm').addEventListener('submit',async e=>{e.preventDefault();let s=document.getElementById('trackerStatus');try{let r=await fetch('{{ url_for("main.tracker_api") }}',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});let j=await r.json();s.textContent=j.success?'Entry saved.':(j.error||'Unable to save.');if(j.success)setTimeout(()=>location.reload(),500)}catch(_){s.textContent='Network error.'}});
+load()})();
+</script>{% endblock %}
